@@ -1,0 +1,43 @@
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+const firebaseConfig = {
+    apiKey: "AIzaSyBZNqLLYJ2hK4fSg5jvk9_CNIgEaviP6y4",
+    authDomain: "sulanefb.firebaseapp.com",
+    projectId: "sulanefb",
+    storageBucket: "sulanefb.firebasestorage.app",
+    messagingSenderId: "891314688829",
+    appId: "1:891314688829:web:0626ff87f270fbe8bc6b54"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+
+function mySignup() {
+    // Saab sisendi, mille id on "email", väärtuse mis on kasutaja sisestatud
+    var email = document.getElementById('email').value;
+    var password = document.getElementById('password').value;
+
+    // Leiab elemendi, kuhu kuvatakse veateated
+    var errorElement = document.getElementById('error');
+
+    // Kasutaja loomine emaili ja parooliga
+    firebase.auth().createUserWithEmailAndPassword(email, password)
+        .then((userCredential) => {
+            // Kasutaja registreeritud
+            var user = userCredential.user;
+            console.log('Kasutaja registreeritud:', user);
+            // Saate suunata kasutaja teisele lehel
+        })
+        .catch((error) => {
+            var errorCode = error.code;
+            var errorMessage = error.message;
+            console.error('Registreerimise viga:', errorCode, errorMessage);
+            // Kuvage kasutajale veateade
+            errorElement.textContent = errorMessage;
+            errorElement.style.color = 'red';
+        });
+}
