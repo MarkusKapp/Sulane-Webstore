@@ -25,6 +25,13 @@
 </template>
 
 <style scoped>
+a {
+    transition: 0.4s;
+    text-decoration: none;
+}
+a :hover {
+  border: 16px;
+}
 .navbar {
   background: #09a4ec;
   border-radius: 0px 0px 20px 20px;

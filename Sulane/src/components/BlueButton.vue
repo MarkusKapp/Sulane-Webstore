@@ -36,6 +36,7 @@
   
   .blue-button button:hover {
     background-color: #1a86b8;
+    transition: 0.4s;
   }
 </style>
   
