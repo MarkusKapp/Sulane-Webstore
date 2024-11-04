@@ -33,7 +33,6 @@ a :hover {
   border: 16px;
 }
 .navbar {
-  caret-color: transparent;
   background: #09a4ec;
   border-radius: 0px 0px 20px 20px;
   padding: 6px 10%;
@@ -52,6 +51,7 @@ a :hover {
 
 .sulane {
   color: white;
+  text-decoration-color: transparent;
   font-family: "MavenPro-Bold", sans-serif;
   font-size: 45px;
   font-weight: 700;
