@@ -36,6 +36,7 @@
   
   .green-button button:hover {
     background-color: #218838;
+    transition: 0.4s;
   }
 </style>
   
