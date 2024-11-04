@@ -2,7 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import ostukorv from '@/views/ostukorv.vue';
 import login from '@/views/login.vue';
 import abi from '@/views/abi.vue'
-import Avaleht from '@/views/avaleht.vue';
+import avaleht from '@/views/avaleht.vue';
 
 
 const router = createRouter({
@@ -11,7 +11,7 @@ const router = createRouter({
     {
       path: '/',
       name: 'avaleht',
-      component: Avaleht
+      component: avaleht
     },
     {
       path: '/ostukorv',
