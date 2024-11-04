@@ -1,8 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import avaleht from '@/components/toootsijale_toopakkujale.vue'
 import ostukorv from '@/views/ostukorv.vue';
 import login from '@/views/login.vue';
 import abi from '@/views/abi.vue'
+import avaleht from '@/views/avaleht.vue';
 
 
 const router = createRouter({
