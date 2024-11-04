@@ -37,7 +37,7 @@ import GreenButton from './GreenButton.vue';
     justify-content: center;
 }
 h2 {
-    font-family: "Maven Pro" sans-serif;
+    font-family: "Maven Pro";
     color: #F0F0F0;
     font-weight: bold;
     font-size: 30px;
@@ -49,7 +49,7 @@ h2 {
 }
 h1 {
     color: #F0F0F0;
-    font-family: "Maven Pro" sans-serif;
+    font-family: "Maven Pro";
     font-weight: bold;
 }
 .toootsijale {
@@ -66,10 +66,10 @@ h1 {
     height: 30rem;
 }
 p {
-    font-family: "Maven Pro" sans-serif;
+    font-family: "Maven Pro";
     color: #F0F0F0;
     display: inline-block;
-    font-size: 1.2rem;
+    font-size: 1.4rem;
     text-align: center;
 }
 .otsi-nupp, .paku-nupp {
