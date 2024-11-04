@@ -8,7 +8,23 @@ const router = createRouter({
       path: '/',
       name: 'avaleht',
       component: avaleht
-    }
+    },
+    {
+      path: '/ostukorv',
+      name: 'ostukorv',
+      component: ostukorv
+    },
+    {
+      path: '/login',
+      name: 'login',
+      component: login
+    },
+    {
+      path: '/abi',
+      name: 'abi',
+      component: abi
+    },
+
   ]
 })
 

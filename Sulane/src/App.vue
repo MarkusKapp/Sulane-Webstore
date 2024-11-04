@@ -1,11 +1,13 @@
 <script setup>
-import { RouterLink, RouterView } from 'vue-router'
+import Navbar from "./components/Navbar.vue"
+
 </script>
 
 <template>
-  <div id="app">
+  <div class="app">
+    <Navbar/>
     <main>
-      <RouterView></RouterView>
+      <router-view />
     </main>
   </div>
 </template>
