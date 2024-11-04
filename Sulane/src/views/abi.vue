@@ -44,6 +44,7 @@
 
 <style scoped>
   .more_info {
+    caret-color: transparent;
     display: flex;
     align-items: space-around;
     flex-direction: column;
@@ -54,6 +55,7 @@
     padding: 3rem;
   }
   p {
+    caret-color: transparent;
     color: #F0F0F0;
     font-size: 1.7rem;
     margin-right: 3rem;
