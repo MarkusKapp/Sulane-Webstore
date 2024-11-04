@@ -25,11 +25,13 @@
 </template>
 
 <style scoped>
-a:hover {
-    border-width: 16px;
-    border-radius: 20px;
-    background-color: hsla(249, 100%, 37%, 0.2);
-  }
+a {
+    transition: 0.4s;
+    text-decoration: none;
+}
+a :hover {
+  border: 16px;
+}
 .navbar {
   caret-color: transparent;
   background: #09a4ec;

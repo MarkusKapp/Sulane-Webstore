@@ -10,7 +10,9 @@ a:hover {
     background-color: #3f86a7;
   }
 a {
-    padding: 10px;
     transition: 0.4s;
     text-decoration: none;
+}
+p, h1, h2 {
+    font-family: "Maven Pro";
 }
