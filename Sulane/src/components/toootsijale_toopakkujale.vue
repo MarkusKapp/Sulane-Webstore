@@ -28,9 +28,11 @@ import GreenButton from './GreenButton.vue';
 
 <style scoped>
 .title {
+    caret-color: transparent;
     padding-bottom: 2rem;
 }
 .parent {
+    caret-color: transparent;
     flex-direction: column;
     display: flex;
     align-items: center;

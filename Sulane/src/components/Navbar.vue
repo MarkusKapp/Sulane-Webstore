@@ -25,7 +25,13 @@
 </template>
 
 <style scoped>
+a:hover {
+    border-width: 16px;
+    border-radius: 20px;
+    background-color: hsla(249, 100%, 37%, 0.2);
+  }
 .navbar {
+  caret-color: transparent;
   background: #09a4ec;
   border-radius: 0px 0px 20px 20px;
   padding: 6px 10%;
@@ -44,7 +50,6 @@
 
 .sulane {
   color: white;
-  text-decoration-color: transparent;
   font-family: "MavenPro-Bold", sans-serif;
   font-size: 45px;
   font-weight: 700;
