@@ -7,7 +7,7 @@ html, body {
 a:hover {
     border-width: 16px;
     border-radius: 20px;
-    background-color: #3f86a7;
+    background-color: hsla(249, 100%, 37%, 0.2);
   }
 a {
     transition: 0.4s;
