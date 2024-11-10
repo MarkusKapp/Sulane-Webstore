@@ -1,12 +1,20 @@
 <script setup lang="ts">
 import BroneeriButton from '@/components/BroneeriButton.vue';
 import SirviTeenuseidButton from '@/components/SirviTeenuseidButton.vue';
+import CartItem from '@/components/Cart-Item.vue';
 </script>
 <template>
   <div class="Parent">
     <div class="Ostukorvfr">
-    <div class="Ostukorv">Ostukorv</div>
-  <router-link class="Kustuta" :to="{ name: 'avaleht' }"><img src="../assets/User x.svg" /> </router-link>
+      <div class="Pealkirjad">
+        <h2 class="title2">Teenus</h2>
+        <h2 class="Ostukorv">Broneeringu aeg</h2>
+        <h2 class="Ostukorv">Hind</h2>
+      </div>
+    <div class="CartItem"><CartItem label="CartItem" to="/" /></div>
+    <div class="CartItem"><CartItem label="CartItem" to="/" /></div>
+    <div class="CartItem"><CartItem label="CartItem" to="/" /></div>
+    
       <div class="Navigatsioon">
         <div class="Broneeri-nupp"><BroneeriButton label="Broneeri" to="/" /></div>
         <div class="SirviTeenuseid-nupp"><SirviTeenuseidButton label="Sirvi teenuseid" to="/" /></div>
@@ -38,16 +46,18 @@ import SirviTeenuseidButton from '@/components/SirviTeenuseidButton.vue';
   justify-content: space-between;
   align-items: flex-end;
 }
-.Ostukorv {
+.Pealkirjad {
+  padding: 0px 120px 0px 50px;
+  display: flex;
+  flex-flow: row;
+  justify-content: space-between;
   caret-color: transparent;
   color: white;
   font-family: "MavenPro-Bold", sans-serif;
-  font-size: 45px;
-  font-weight: 700;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  font-size: 22px;
+  font-weight: 600;
 }
+
 .a {
   background-color: #041824;
   caret-color: transparent;
