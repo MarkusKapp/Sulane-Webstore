@@ -13,14 +13,14 @@ import GreenButton from '@/components/GreenButton.vue';
                     <h2 class="title2">Tööotsijale</h2>
                     <p class="content">Siit saad leida erineva koormusega töid, mida saad endale sobivatel aegadel põhitöö või õpingute kõrvalt teha ja lihtsalt ning kiiresti lisaraha teenida.</p>
                 </div>
-                <div class="otsi-nupp"><GreenButton label="Varsti tulemas!" to="/avaleht" /></div>
+                <div class="otsi-nupp"><GreenButton label="Varsti tulemas!" to="/" /></div>
             </div>
             <div class="toopakkujale">
                 <div class="paku-content">
                     <h2 class="title2">Tööpakkujale</h2>
                     <p class="content">Siit leiad töötajaid sinule vajalikule teenuse täitmiseks.</p>
                 </div>
-                <div class="paku-nupp"><BlueButton label="Tutvu teenustega" to="/avaleht" /></div>
+                <div class="paku-nupp"><BlueButton label="Tutvu teenustega" to="/" /></div>
             </div>
         </div>
     </div>
@@ -60,7 +60,6 @@ h1 {
 }
 .toopakkujale {
     background: #1C5E3B;
-
 }
 .toopakkujale, .toootsijale {
     padding: 0.7rem;
