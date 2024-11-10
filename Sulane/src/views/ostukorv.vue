@@ -1,8 +1,43 @@
+<script setup lang="ts">
+import BroneeriButton from '@/components/BroneeriButton.vue';
+import SirviTeenuseidButton from '@/components/SirviTeenuseidButton.vue';
+</script>
 <template>
-  <div class="Ostukorv">Ostukorv</div>
+  <div class="Parent">
+    <div class="Ostukorvfr">
+    <div class="Ostukorv">Ostukorv</div>
+  <router-link class="Kustuta" :to="{ name: 'avaleht' }"><img src="../assets/User x.svg" /> </router-link>
+      <div class="Navigatsioon">
+        <div class="Broneeri-nupp"><BroneeriButton label="Broneeri" to="/" /></div>
+        <div class="SirviTeenuseid-nupp"><SirviTeenuseidButton label="Sirvi teenuseid" to="/" /></div>
+      </div>
+  </div>
+  </div>
 </template>
 
 <style scoped>
+.Parent {
+  display: flex;
+  justify-content: center;
+}
+.Ostukorvfr {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 0px 0px 42px 42px; 
+  background: #041824;
+  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+  width: 75%;
+  min-height: 500px;
+  height: 100%;
+  flex-shrink: 0;
+}
+.Navigatsioon {
+  flex-flow: row-reverse;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
 .Ostukorv {
   caret-color: transparent;
   color: white;
@@ -11,6 +46,26 @@
   font-weight: 700;
   display: flex;
   justify-content: center;
+  align-items: center;
+}
+.a {
+  background-color: #041824;
+  caret-color: transparent;
+}
+.Kustuta {
+  padding: 5px;
+  background-color: transparent;
+  height: 56px;
+  width: 56px;
+  caret-color: transparent;
+  gap: 5px;
+  align-items: center;
+  display: inline-flex;
   flex-direction: row;
+}
+.Kustuta:hover {
+  padding: 5px;
+  background-color: #1a86b8;
+  transition: 0.4s;
 }
 </style>
