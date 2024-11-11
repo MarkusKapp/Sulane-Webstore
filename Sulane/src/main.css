@@ -1,5 +1,4 @@
 html, body {
-    background: #020208;
     background: hsla(240, 60%, 2%, 1);
     background: linear-gradient(90deg, hsla(240, 60%, 2%, 1) 0%, hsla(224, 66%, 6%, 1) 100%);
     background: -moz-linear-gradient(90deg, hsla(240, 60%, 2%, 1) 0%, hsla(224, 66%, 6%, 1) 100%);
