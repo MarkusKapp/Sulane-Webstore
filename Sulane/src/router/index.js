@@ -3,6 +3,7 @@ import ostukorv from '@/views/ostukorv.vue';
 import login from '@/views/login.vue';
 import abi from '@/views/abi.vue'
 import avaleht from '@/views/avaleht.vue';
+import teenused from '@/views/teenused.vue';
 
 
 const router = createRouter({
@@ -28,7 +29,11 @@ const router = createRouter({
       name: 'abi',
       component: abi
     },
-
+    {
+      path: '/teenused',
+      name: 'teenused',
+      component: teenused
+    },
   ]
 })
 
