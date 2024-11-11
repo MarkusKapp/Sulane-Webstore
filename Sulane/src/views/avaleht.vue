@@ -20,7 +20,7 @@ import GreenButton from '@/components/GreenButton.vue';
                     <h2 class="title2">Tööpakkujale</h2>
                     <p class="content">Siit leiad töötajaid sinule vajalikule teenuse täitmiseks.</p>
                 </div>
-                <div class="paku-nupp"><BlueButton label="Tutvu teenustega" to="/" /></div>
+                <div class="paku-nupp"><BlueButton label="Tutvu teenustega" to="/teenused" /></div>
             </div>
         </div>
     </div>
