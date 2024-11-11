@@ -16,24 +16,45 @@
 
 <template>
     <div class="Cart-Item">
-        <img class="DeleteCartItem" src="../assets/User x.svg" />
+    <div class="Start">
+      <img class="CartTag" src="../assets/CartTag.svg" />
+      <div class="Teenus">
+        <div class="title2">Koristamine</div>
+        <div class="Ostukorv">Paap Taavel ✭ 4.95</div>
+      </div>
     </div>
+      <h3 class="Broneeringu aeg">23 Oktoober, 12.00,  2h</h3>
+      <img class="AddInfo" src="../assets/AddInfo.svg" />
+      <div class="HindJaDelete">
+        <h3 class="Hind">45€</h3>
+        <img class="DeleteCartItem" src="../assets/User x.svg" />
+      </div>
+      
+      
+    </div>
+
 </template>
 
 
 <style>
-
+.Start {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+.CartTag {
+  padding-bottom: 60px;
+}
 .Cart-Item {
     caret-color: transparent;
     display: flex;
     height: 88px;
     padding: var(--Space-300, 12px) 10px;
-    justify-content: flex-end;
+    justify-content: space-between;
     align-items: center;
     gap: 30px;
     flex-shrink: 0;
-    border-top: 2px solid #ffffff;
-    border-bottom: 2px solid #ffffff;
+
 }
 .DeleteCartItem {
     padding: 5px;
@@ -50,5 +71,22 @@
     padding: 5px;
     background-color: #1a86b8;
     transition: 0.4s;
+}
+.Teenus {
+  color: #FFF;
+    font-family: "Maven Pro";
+    font-size: 28px;
+    font-weight: 400;
+  display: flex;
+  flex-direction: column;
+  margin-top: 0px;
+  margin-bottom: 0px;
+  color: white;
+}
+.HindJaDelete {
+  align-items: center;
+  display: inline-flex;
+  flex-direction: row;
+  gap: 50px;
 }
 </style>
