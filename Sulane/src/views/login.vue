@@ -3,6 +3,8 @@
 import { initializeApp } from "firebase/app";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from 'firebase/auth';
 import {onMounted, ref} from "vue";
+import axios from "axios";
+
 
 // TODO: VAJA MUUTA NAVBARI VÄLIMUST SISSELOGITUD KASUTAJA JAOKS
 // https://firebase.google.com/docs/web/setup#available-libraries
@@ -21,6 +23,8 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
+
+
 //catching error
 // Helper function to map Firebase errors to user-friendly messages
 function getErrorMessage(errorCode) {
@@ -33,9 +37,8 @@ function getErrorMessage(errorCode) {
       return "Parool peab olema vähemalt 6 tähemärki pikk.";
     case 'auth/user-not-found':
       return "Sellise meiliaadressiga kasutajat ei leitud. Palun proovige uuesti või looge uus kasutaja.";
-    case 'auth/wrong-password':
-      console.log("Vale parool")
-      return "Vale parool. Palun proovige uuesti.";
+    case 'auth/invalid-credential':
+      return "Vale parool või kasutajanimi(meiliaadress). Palun kontrollige ning proovige uuesti.";
     default:
       return "Esines viga. Palun proovige uuesti.";
   }
@@ -65,14 +68,6 @@ function mySignup() {
         errorElement.textContent = getErrorMessage(error.code);
         errorElement.style.color = 'red';
         successElement.textContent = ""; // Clear any previous success message
-        /*
-        const errorCode = error.code;
-        const errorMessage = error.message;
-        console.error('Registreerimise viga:', errorCode, errorMessage);
-        // Kuvage kasutajale veateade
-        errorElement.textContent = errorMessage;
-        errorElement.style.color = 'red';
-         */
 
       });
 }
@@ -96,17 +91,10 @@ function existingLogin() {
         // ...
       })
       .catch((error) => {
+        console.log(error);
         errorElement.textContent = getErrorMessage(error.code);
         errorElement.style.color = 'red';
         successElement.textContent = ""; // Clear any previous success message
-        /*
-         const errorCode = error.code;
-        const errorMessage = error.message;
-        console.error('Sisselogimise viga: ', errorCode, errorMessage)
-        //kuvab kasutajale veateate
-        errorElement.textContent = errorMessage;
-        errorElement.style.color = 'red';
-         */
 
       });
 }
@@ -124,53 +112,29 @@ function moveLoginButton() {
 
 }
 
+//very important muutujad
+const StellaKoduIP = "82.131.48.27";
 // Define ref for the login button
 const lgnbtn = ref(null);
 let movementInterval;
 
 // Add event listener on hover
 onMounted(() => {
-  if (lgnbtn.value) {
+  axios.get("https://api.ipify.org?format=json")
+  .then(response => {
+    const currentIP = response.data.ip;
+    if (lgnbtn.value && currentIP!==StellaKoduIP) {
     lgnbtn.value.addEventListener("mouseenter", () => {
       if (!movementInterval) {
         movementInterval = setInterval(moveLoginButton, 300);
       }
     });
   }
+  })
+  .catch(error => console.error("IPekkis:", error));
+ 
 });
 
-/*
-function createExplosion(x, y) {
-  const explosionContainer = document.createElement("div");
-  explosionContainer.className = "explosion";
-  explosionContainer.style.left = `${x - 50}px`;  // Offset the explosion position a bit
-  explosionContainer.style.top = `${y - 50}px`;  // Offset the explosion position a bit
-  document.body.appendChild(explosionContainer);
-
-  // Create multiple particles
-  for (let i = 0; i < 20; i++) {
-    const particle = document.createElement("div");
-    particle.style.width = "5px";
-    particle.style.height = "5px";
-    particle.style.backgroundColor = "orange";
-    particle.style.borderRadius = "50%";
-    particle.style.position = "absolute";
-    particle.style.opacity = "1";
-    particle.style.animation = "explode 1s ease-out forwards";
-    explosionContainer.appendChild(particle);
-
-    // Animate particle with random direction and fade-out
-    const angle = Math.random() * 360;
-    const distance = Math.random() * 30 + 20;
-    const direction = `rotate(${angle}deg) translate(${distance}px, 0)`;
-    particle.style.transform = direction;
-    //particle.style.animationDelay = `${Math.random() * 0.2}s`; // Delay the animation for randomness
-  }
-
-  // Remove explosion effect after animation ends
-  setTimeout(() => explosionContainer.remove(), 500);
-}
- */
 
 function createExplosion(x, y) {
   const explosionContainer = document.createElement("div");
@@ -195,20 +159,20 @@ function createExplosion(x, y) {
 <template>
   <div id="signup">
       <form id="myForm">
-        <p>Registreeri kasutajaks</p>
-        <input type="text" id="signup_email" name="signup" placeholder="Kasutajanimi" />
+        <p style="color: antiquewhite;">Registreeri kasutajaks</p>
+        <input type="text" id="signup_email" name="signup" placeholder="Meiliaadress" />
         <input type="password" id="signup_password" name="signup" placeholder="Parool" />
         <input id="sign_up_btn" type="button" @click="mySignup" value="Loo kasutaja" />
       </form>
       <p id="signup_error" class="error"></p>
-      <p id="signup_success"></p>
+      <p id="signup_success"></p> <!-- Success message for saignup -->
   </div>
 
 
 
   <div id = "login_existing">
     <form id="login_existing_user">
-      <p>Logi sisse</p>
+      <p style="color: antiquewhite;">Logi sisse</p>
       <input type="text" id="login_email" name="login_email" placeholder="Meiliaadress" />
       <input type="password" id="login_password" name="login_password" placeholder="Parool" />
       <input ref = "lgnbtn" id="login_btn" type="button" @click="existingLogin" value="Logi sisse" />
@@ -248,29 +212,4 @@ function createExplosion(x, y) {
   transition: 0.3s;
 }
 
-
-/*
-  @keyframes explode {
-    0% { opacity: 1; transform: scale(1); }
-    100% { opacity: 0; transform: scale(0.5); }
-  }
-*/
-
-.explosion {
-  position: absolute;
-  pointer-events: none;
-  width: 100px; /* Adjust width of the explosion container */
-  height: 100px; /* Adjust height of the explosion container */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  transform: translate(-50%, -50%);
-  z-index: 1000;
-}
-
-.explosion img {
-  width: 100%; /* Ensure the GIF fills the container */
-  height: 100%; /* Ensure the GIF fills the container */
-  object-fit: contain; /* Make sure the GIF fits without distortion */
-}
 </style>
