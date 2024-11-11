@@ -7,7 +7,7 @@ import GreenButton from '@/components/GreenButton.vue';
     <div class="grandparent">
         <div class="parent">
             <div class="worker-info">
-                <img src="D:\vscode\JEP\iti0105-2024\Sulane\src\assets\MARKUS.jpg" alt="worker">
+                <img src="..\assets\MARKUS.jpg" alt="worker">
                 <h2 class="title2">Worker McSulane</h2>
             </div>
 
