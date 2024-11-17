@@ -1,38 +1,38 @@
 <script>
-  export default {
-    name: "CartItem",
-    props: {
-      label: {
-        type: String,
-        required: true,
-      },
-      to: {
-        type: String,
-        required: true,
-      }
-    }
-  };
+export default {
+  name: "CartItem",
+  props: {
+    item: {
+      type: Object,
+      required: true,
+    },
+    index: {
+      type: Number,
+      required: true,
+    },
+    removeFromCart: {
+      type: Function,
+      required: true,
+    },
+  },
+};
 </script>
 
 <template>
-    <div class="Cart-Item">
+  
+  <div class="Cart-Item">
     <div class="Start">
       <img class="CartTag" src="../assets/CartTag.svg" />
       <div class="Teenus">
-        <div class="title2">Koristamine</div>
-        <div class="Ostukorv">Paap Taavel ✭ 4.95</div>
+        <div class="title2">{{ item.name }}</div>
+        <div class="Ostukorv">{{ item.price }} €</div>
       </div>
     </div>
-      <h3 class="Broneeringu aeg">23 Oktoober, 12.00,  2h</h3>
-      <img class="AddInfo" src="../assets/AddInfo.svg" />
-      <div class="HindJaDelete">
-        <h3 class="Hind">45€</h3>
-        <img class="DeleteCartItem" src="../assets/User x.svg" />
-      </div>
-      
-      
-    </div>
-
+    <!-- Button to remove item from cart -->
+    <button @click="removeFromCart(index)">
+      <img class="DeleteCartItem" src="../assets/User x.svg" />
+    </button>
+  </div>
 </template>
 
 

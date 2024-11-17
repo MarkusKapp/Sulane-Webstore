@@ -37,7 +37,6 @@
     cursor: pointer;
     text-decoration: none;
     font-family: "Maven Pro" sans-serif;
-    box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
   }
   
   .Broneeri-button button:hover {

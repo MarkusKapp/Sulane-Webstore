@@ -1,49 +1,84 @@
 <script setup>
-import GreenButton from '@/components/GreenButton.vue';
+import { ref } from 'vue';
+import BlueButton from '@/components/BlueButton.vue';
+import CartItem from '@/components/Cart-Item.vue';
+import AddToCart from '@/components/AddToCart.vue';
+import { useCart } from '@/components/useCart';
 
+const products = ref([
+  { id: 1, name: "Product A", price: 10 },
+  { id: 2, name: "Product B", price: 15 },
+  { id: 3, name: "Product C", price: 20 },
+]);
+
+const { cart, addToCart, removeFromCart, getTotal } = useCart();
 </script>
 
 <template>
-    <div class="grandparent">
-        <div class="parent">
-            <div class="worker-info">
-                <img src="..\assets\MARKUS.jpg" alt="worker">
-                <h2 class="title2">Worker McSulane</h2>
-            </div>
+  <div class="grandparent">
+    <div class="parent">
+      <div class="worker-info">
+        <img src="..\assets\MARKUS.jpg" alt="worker" />
+        <h2 class="title2">Worker McSulane</h2>
+      </div>
 
-            <div class="pulkparent">
-                <div class="pikkpulk"></div>
-            </div>
+      <div class="pulkparent">
+        <div class="pikkpulk"></div>
+      </div>
 
-            <div class="content">
-                <h2 class="title2">Job title</h2>
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore
-                    et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-                    aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
-                    cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-                    culpa qui officia deserunt mollit anim id est laborum</p>
-            </div>
+      <div class="content">
+        <h2 class="title2">Job title</h2>
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+          eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim
+          ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
+          aliquip ex ea commodo consequat. Duis aute irure dolor in
+          reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
+          pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
+          culpa qui officia deserunt mollit anim id est laborum.
+        </p>
+      </div>
 
-            <div class="pulkparent">
-                <div class="pikkpulk"></div>
-            </div>
+      <div class="pulkparent">
+        <div class="pikkpulk"></div>
+      </div>
 
-            <div class="extras">
-                <div class="stars">
-                    <img class="star" src="../assets/star.svg">
-                    <img class="star" src="../assets/star.svg">
-                    <img class="star" src="../assets/star.svg">
-                    <img class="star" src="../assets/star.svg">
-                    <img class="star" src="../assets/star.svg">
-                </div>
-                <p>tags:Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-                    labore
-                    et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-                    aliquip ex ea commodo consequat.</p>
-                    <BlueButton label="Broneeri" to="/teenused" />
-            </div>
+      <div class="extras">
+        <div class="stars">
+          <img class="star" src="../assets/star.svg" />
+          <img class="star" src="../assets/star.svg" />
+          <img class="star" src="../assets/star.svg" />
+          <img class="star" src="../assets/star.svg" />
+          <img class="star" src="../assets/star.svg" />
         </div>
+        <p>
+          tags: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+          eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
+          minim veniam, quis nostrud exercitation ullamco laboris nisi ut
+          aliquip ex ea commodo consequat.
+        </p>
+
+        <!-- Cart display with CartItem component -->
+        <div>
+          <h3>Your Cart:</h3>
+          <ul>
+            <li v-for="product in products" :key="product.id">
+    {{ product.name }} - ${{ product.price }}
+    <AddToCart
+      
+      @click="addToCart(product); updateCartCount()"
+      
+    />
+  </li>
+
+              
+            
+        </ul>
+
+        </div>
+      </div>
     </div>
+  </div>
 </template>
 
 <style scoped>
@@ -112,11 +147,15 @@ p {
     justify-content: space-evenly;
 }
 .stars {
-    width: 16rem;
+    width: 100%;
     height: 3rem;
     display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    
 }
 .star {
+    width: 2rem;
     filter: invert(85%) sepia(15%) saturate(1308%) hue-rotate(88deg) brightness(86%) contrast(89%);
     object-fit: fill;
 }

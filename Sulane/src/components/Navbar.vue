@@ -1,3 +1,32 @@
+<script setup>
+import { ref, onMounted, watch } from 'vue';
+
+const cartItemCount = ref(0);
+
+// Function to update cart count from SessionStorage
+const updateCartCount = () => {
+  const cartData = sessionStorage.getItem('cart');
+  if (cartData) {
+    cartItemCount.value = JSON.parse(cartData).length;
+  } else {
+    cartItemCount.value = 0;
+  }
+};
+
+// Update count when component mounts
+onMounted(() => {
+  updateCartCount();
+  
+  // Add event listener for storage changes
+  window.addEventListener('storage', updateCartCount);
+});
+
+// Watch for SessionStorage changes
+watch(() => sessionStorage.getItem('cart'), () => {
+  updateCartCount();
+});
+</script>
+
 <template>
   <div class="navbar">
     <router-link :to="{name: 'avaleht'}">
@@ -13,7 +42,11 @@
 
 
     <div class="nupud">
-      <router-link :to="{ name: 'ostukorv' }"><img class="cart" src="../assets/cart-large-minimalistic 1.svg" /></router-link>
+      <div class="cart-container">
+      <router-link :to="{ name: 'ostukorv' }"><img class="cart" src="../assets/cart-large-minimalistic 1.svg" />
+        <span v-if="cartItemCount > 0" class="cart-badge">{{ cartItemCount }}</span>
+      </router-link>
+    </div>
       <img class="pulk" src="../assets/Navbar pulk.svg" />
       <router-link :to="{ name: 'login' }"><img class="user" src="../assets/user 1.svg" /> </router-link>
       <img class="pulk" src="../assets/Navbar pulk.svg" />
@@ -62,5 +95,28 @@ a :hover {
   align-items: center;
   display: flex;
   flex-direction: row;
+}
+.cart-container {
+  position: relative;
+  display: inline-block;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: #62D095; /* Using your green color theme */
+  color: white;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 12px;
+  min-width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "MavenPro-Bold", sans-serif;
+  font-weight: bold;
+  border: 2px solid #09a4ec; /* Makes badge stand out from navbar */
 }
 </style>
