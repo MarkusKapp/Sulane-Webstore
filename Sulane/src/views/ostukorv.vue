@@ -2,7 +2,13 @@
 import BroneeriButton from '@/components/BroneeriButton.vue';
 import SirviTeenuseidButton from '@/components/SirviTeenuseidButton.vue';
 import CartItem from '@/components/Cart-Item.vue';
+import AddToCart from '@/components/AddToCart.vue';
+import { useCart } from '@/components/useCart';
+
+
+const { cart, getTotal, removeFromCart } = useCart();
 </script>
+
 <template>
   <div class="Parent">
     <div class="Ostukorvfr">
@@ -10,32 +16,44 @@ import CartItem from '@/components/Cart-Item.vue';
         <h2 class="title2">Teenus</h2>
         <h2 class="Broneeringu-Aeg">Broneeringu aeg</h2>
         <h2 class="Ostukorv">Hind</h2>
-        
       </div>
+
       <img class="Bar" src="../assets/Full-width.svg" />
 
-    <div class="CartItem"><CartItem label="CartItem" to="/" /></div>
-    <img class="Bar" src="../assets/Full-width.svg" />
-    <div class="CartItem"><CartItem label="CartItem" to="/" /></div>
-    <img class="Bar" src="../assets/Full-width.svg" />
-    <div class="CartItem"><CartItem label="CartItem" to="/" /></div>
-    <img class="Bar" src="../assets/Full-width.svg" />
-  
-    <h2 class="Summa">Kogusumma: | 135€</h2>
-    <img class="Bar" src="../assets/Full-width.svg" />
-    
-    
+      <div v-if="cart.length > 0">
+        <ul>
+          <div v-for="(item, index) in cart" :key="index">
+            <CartItem
+              :item="item"
+              :index="index"
+              :removeFromCart="removeFromCart"
+            />
+          </div>
+        </ul>
+      </div>
+      <p v-else>Your cart is empty.</p>
+      
+      
+
+      <img class="Bar" src="../assets/Full-width.svg" />
+      <div class="Total">
+        <h3>Total: €{{ getTotal() }}</h3>
+      </div>
       <div class="Navigatsioon">
         <div class="Broneeri-nupp"><BroneeriButton label="Broneeri" to="/" /></div>
-        <div class="SirviTeenuseid-nupp"><SirviTeenuseidButton label="Sirvi teenuseid" to="/" /></div>
+        <div class="SirviTeenuseid-nupp"><SirviTeenuseidButton label="Sirvi teenuseid" to="/teenused" /></div>
       </div>
-  </div>
+      <!-- ... rest of your template ... -->
+    </div>
   </div>
 </template>
 
 <style scoped>
 
-.Summa {
+ul {
+  padding-inline-start: 0px;
+}
+.Total {
   color: white;
   display: flex;
   justify-content: flex-end;  
@@ -52,7 +70,7 @@ import CartItem from '@/components/Cart-Item.vue';
 .Ostukorvfr {
   display: flex;
   flex-direction: column;
-
+  
   justify-content: space-evenly;
   border-radius: 0px 0px 42px 42px; 
   background: #041824;
@@ -71,7 +89,7 @@ import CartItem from '@/components/Cart-Item.vue';
 }
 .Pealkirjad {
   gap: 0px;
-  padding: 0px 115px 0px 55px;
+  padding: 0px 145px 0px 55px;
   display: flex;
   flex-flow: row;
   justify-content: space-between;

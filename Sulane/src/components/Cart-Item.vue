@@ -1,42 +1,59 @@
 <script>
-  export default {
-    name: "CartItem",
-    props: {
-      label: {
-        type: String,
-        required: true,
-      },
-      to: {
-        type: String,
-        required: true,
-      }
-    }
-  };
+
+
+export default {
+  name: "CartItem",
+  props: {
+    item: {
+      type: Object,
+      required: true,
+    },
+    index: {
+      type: Number,
+      required: true,
+    },
+    removeFromCart: {
+      type: Function,
+      required: true,
+    },
+  },
+  methods: {
+    handleRemove() {
+      this.removeFromCart(this.index);
+  },
+}
+};
 </script>
 
 <template>
-    <div class="Cart-Item">
+  
+  <div class="Cart-Item">
     <div class="Start">
       <img class="CartTag" src="../assets/CartTag.svg" />
       <div class="Teenus">
-        <div class="title2">Koristamine</div>
-        <div class="Ostukorv">Paap Taavel ✭ 4.95</div>
-      </div>
-    </div>
-      <h3 class="Broneeringu aeg">23 Oktoober, 12.00,  2h</h3>
-      <img class="AddInfo" src="../assets/AddInfo.svg" />
-      <div class="HindJaDelete">
-        <h3 class="Hind">45€</h3>
-        <img class="DeleteCartItem" src="../assets/User x.svg" />
+        <div class="title2">{{ item.name }}</div>
+        
       </div>
       
-      
     </div>
-
+    <!-- Button to remove item from cart -->
+     <div class="HindJaDelete">
+    <div class="Teenus">{{ item.price }} €</div>
+    <div class="button">
+    <button  @click="handleRemove">
+      <img class="DeleteCartItem" src="../assets/User x.svg" />
+    </button>
+    </div>
+  </div>
+  </div>
 </template>
 
 
 <style>
+.button {
+  outline: none;
+  background-color: transparent;
+}
 .Start {
   display: flex;
   flex-direction: row;
@@ -74,11 +91,11 @@
 }
 .Teenus {
   color: #FFF;
-    font-family: "Maven Pro";
-    font-size: 28px;
-    font-weight: 400;
+  font-family: "Maven Pro";
+  font-size: 28px;
+  font-weight: 400;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   margin-top: 0px;
   margin-bottom: 0px;
   color: white;

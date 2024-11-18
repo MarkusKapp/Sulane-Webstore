@@ -2,6 +2,56 @@
 import GreenButton from '@/components/GreenButton.vue';
 import Modal from '@/components/Modal.vue';
 import dropdown from '@/components/dropdown.vue';
+import { ref } from 'vue';
+import AddToCart from '@/components/AddToCart.vue';
+import { useCart } from '@/components/useCart';
+
+export default {
+    name: 'teenused',
+    components: {
+      Modal,
+      GreenButton,
+      dropdown,
+    },
+    data() {
+      return {
+        boolean: true,
+        isModalVisible: false,
+        products: [
+        { id: 1, name: "Maja koristus", price: 10 },
+                { id: 2, name: "Aknapesu", price: 15 },
+                { id: 3, name: "Beni koristus", price: 20 },
+            ],
+            object: {
+                name: 'Vali teenus',
+            },
+            const :addToCart = (product) => {
+                const currentCart = JSON.parse(sessionStorage.getItem('cart') || '[]');
+                currentCart.push(product);
+                sessionStorage.setItem('cart', JSON.stringify(currentCart));
+
+                // Dispatch event to update cart count
+                window.dispatchEvent(new Event('cart-updated'));
+            },
+            const :{ cart, removeFromCart, getTotal } = useCart(),
+
+        };
+    },
+    methods: {
+        methodToRunOnSelect(payload) {
+            this.object = payload;
+        },
+      showModal() {
+        this.isModalVisible = true;
+      },
+      closeModal() {
+        this.isModalVisible = false;
+      },
+      handleOptionUpdate(payload) {
+        this.selectedObject = payload;
+    }
+}
+  };
 
 export default {
     name: 'teenused',
@@ -46,7 +96,7 @@ export default {
     <div class="grandparent">
         <div class="parent">
             <div class="worker-info">
-                <img src="..\assets\MARKUS.jpg" alt="worker">
+                <img src="..\assets\MARKUS.jpg" alt="worker" />
                 <h2 class="title2">Worker McSulane</h2>
             </div>
 
@@ -56,12 +106,15 @@ export default {
 
             <div class="content">
                 <h2 class="title2">Luksuslik kodukoristus</h2>
-                <p>🌟 Puhtus, mis rõõmustab! 🌟
+                <p>
+                    🌟 Puhtus, mis rõõmustab! 🌟
                     Kas igapäevased toimetused võtavad kogu aja, ja koristamine jääb viimasele kohale? Usalda meid –
                     professionaalne kodukoristusteenus aitab hoida Sinu kodu laitmatult puhtana! Olgu tegemist
                     sügavpuhastuse, iganädalase hoolduskoristuse või erilise sündmuse eelse koristusega – meie
                     hoolitseme kõige eest. Loo endale rohkem vaba aega ja naudi säravat kodu, mis on alati valmis
-                    külalisi vastu võtma! Broneeri juba täna ja koge erinevust! 🧹✨</p>
+                    külalisi vastu võtma! Broneeri juba täna ja koge erinevust! 🧹✨
+
+                </p>
             </div>
 
             <div class="pulkparent">
@@ -70,17 +123,83 @@ export default {
 
             <div class="extras">
                 <div class="stars">
-                    <img class="star" src="../assets/star.svg">
-                    <img class="star" src="../assets/star.svg">
-                    <img class="star" src="../assets/star.svg">
-                    <img class="star" src="../assets/star.svg">
-                    <img class="star" src="../assets/star.svg">
+                    <img class="star" src="../assets/star.svg" />
+                    <img class="star" src="../assets/star.svg" />
+                    <img class="star" src="../assets/star.svg" />
+                    <img class="star" src="../assets/star.svg" />
+                    <img class="star" src="../assets/star.svg" />
                 </div>
-                <p class="tags">Märksõnad: kodukoristus, professionaalne koristusteenus, sügavpuhastus, iganädalane koristus, särav kodu,
+                <p class="tags">Märksõnad: kodukoristus, professionaalne koristusteenus, sügavpuhastus, iganädalane
+                    koristus, särav kodu,
                     vaba aeg, hoolduskoristus, kodu puhtus, koristusabi, kvaliteetne teenus</p>
                 <button type="button" class="btn" @click="showModal">
                     Broneeri
                 </button>
+
+
+                <!-- Cart display with CartItem component -->
+                <div>
+
+                    <div class="LisaOstukorviParent">
+                        <p class="LisaOstukorvi" v-for="product in products" :key="product.id">
+                            {{ product.name }} - ${{ product.price }}
+                            <AddToCart @click="addToCart(product)" />
+                        </p>
+                        <div v-if="showPopup"
+                            class="fixed top-4 right-4 bg-green-500 text-white px-4 py-2 rounded shadow-lg z-50 transition-all duration-300">
+                            Item added to cart!
+                        </div>
+                        <div id="popup">
+                            <Modal v-show="isModalVisible" @close="closeModal">
+                                <template #header>
+                                    <h2 class="title2">Broneeri</h2>
+                                </template>
+
+                                <template #body>
+                                    <div class="valikud">
+                                        <h2 class="title2">Vali teenus:</h2>
+                                        <dropdown class="my-dropdown-toggle" :options="products" :selected="object"
+                                            v-on:updateOption="methodToRunOnSelect" :placeholder="'Select an Item'"
+                                            :closeOnOutsideClick="true">
+                                        </dropdown>
+                                        <h2 class="title2">Asukoht:</h2>
+                                        <input class="vali-asukoht" v-model="asukoht" placeholder="Vali asukoht" />
+                                    </div>
+
+                                    <div class="pulkparent">
+                                        <div class="pikkpulk"></div>
+                                    </div>
+
+                                    <div class="calendar">
+                                        <h2 class="title2">Siia tuleb ilus kalender! W.I.P</h2>
+                                    </div>
+
+                                    <div class="pulkparent">
+                                        <div class="pikkpulk"></div>
+                                    </div>
+
+                                    <div class="reviews">
+                                        <div class="actual-reviews">
+                                            <div class="gentleman1">
+                                                <img src="../assets/stellongero.jpeg" alt="Semu">
+                                                <div class="info">
+                                                    <p>Koristab väga hästi!</p>
+                                                    <div class="stars">
+                                                        <img class="star" src="../assets/star.svg">
+                                                        <img class="star" src="../assets/star.svg">
+                                                        <img class="star" src="../assets/star.svg">
+                                                        <img class="star" src="../assets/star.svg">
+                                                        <img class="star" src="../assets/star.svg">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </template>
+                            </Modal>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -238,14 +357,23 @@ p {
     justify-content: space-evenly;
 }
 .stars {
-    width: 16rem;
+    width: 100%;
     height: 3rem;
     display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    
 }
 .star {
+    width: 2rem;
     filter: invert(85%) sepia(15%) saturate(1308%) hue-rotate(88deg) brightness(86%) contrast(89%);
     object-fit: fill;
 }
+.LisaOstukorviParent {
+  display: flex;
+  flex-direction: column;
+}
+
 .gentleman1 {
     object-fit: cover;
     border-radius: 7px;

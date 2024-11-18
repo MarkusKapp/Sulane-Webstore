@@ -1,6 +1,6 @@
 <template>
     <dropdown class="my-dropdown-toggle"
-            :options="arrayOfObjects" 
+            :options="products" 
             :selected="object" 
             v-on:updateOption="methodToRunOnSelect" 
             :placeholder="'Select an Item'"
@@ -11,12 +11,12 @@
 import dropdown from 'vue-dropdowns';
 
 export default {
-        data() {
+        data() {  
           return {
-            arrayOfObjects: [ 
-                { id: 1, name: 'Option 1' },
-                { id: 2, name: 'Option 2' },
-                { id: 3, name: 'Option 3' }
+            products: [ 
+                { id: 1, name: 'Option 1', price: 10 },
+                { id: 2, name: 'Option 2', price: 10 },
+                { id: 3, name: 'Option 3', price: 10 }
             ],
             object: {
               name: 'yippee',
