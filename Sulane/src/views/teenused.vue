@@ -1,6 +1,45 @@
-<script setup>
+<script>
 import GreenButton from '@/components/GreenButton.vue';
+import Modal from '@/components/Modal.vue';
+import dropdown from '@/components/dropdown.vue';
 
+export default {
+    name: 'teenused',
+    components: {
+      Modal,
+      GreenButton,
+      dropdown,
+    },
+    data() {
+      return {
+        boolean: true,
+        isModalVisible: false,
+        arrayOfObjects: [
+        { id: 1, name: 'Lihtkoristus - 3 dollar' },
+        { id: 2, name: 'Põhjalikum koristus - 6 dollar' },
+        { id: 3, name: 'Süvakoristus - 100 dollar' }
+          ],
+          object: {
+              name: 'Vali teenus',
+            }
+      };
+    },
+    methods: {
+    methodToRunOnSelect(payload) {
+        this.object = payload;
+    },
+      showModal() {
+        this.isModalVisible = true;
+      },
+      closeModal() {
+        this.isModalVisible = false;
+      },
+      handleOptionUpdate(payload) {
+        this.selectedObject = payload;
+    }
+}
+  };
+  
 </script>
 
 <template>
@@ -16,12 +55,13 @@ import GreenButton from '@/components/GreenButton.vue';
             </div>
 
             <div class="content">
-                <h2 class="title2">Job title</h2>
-                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore
-                    et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-                    aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
-                    cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-                    culpa qui officia deserunt mollit anim id est laborum</p>
+                <h2 class="title2">Luksuslik kodukoristus</h2>
+                <p>🌟 Puhtus, mis rõõmustab! 🌟
+                    Kas igapäevased toimetused võtavad kogu aja, ja koristamine jääb viimasele kohale? Usalda meid –
+                    professionaalne kodukoristusteenus aitab hoida Sinu kodu laitmatult puhtana! Olgu tegemist
+                    sügavpuhastuse, iganädalase hoolduskoristuse või erilise sündmuse eelse koristusega – meie
+                    hoolitseme kõige eest. Loo endale rohkem vaba aega ja naudi säravat kodu, mis on alati valmis
+                    külalisi vastu võtma! Broneeri juba täna ja koge erinevust! 🧹✨</p>
             </div>
 
             <div class="pulkparent">
@@ -36,13 +76,99 @@ import GreenButton from '@/components/GreenButton.vue';
                     <img class="star" src="../assets/star.svg">
                     <img class="star" src="../assets/star.svg">
                 </div>
-                <p>tags:Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-                    labore
-                    et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-                    aliquip ex ea commodo consequat.</p>
-                    <BlueButton label="Broneeri" to="/teenused" />
+                <p class="tags">Märksõnad: kodukoristus, professionaalne koristusteenus, sügavpuhastus, iganädalane koristus, särav kodu,
+                    vaba aeg, hoolduskoristus, kodu puhtus, koristusabi, kvaliteetne teenus</p>
+                <button type="button" class="btn" @click="showModal">
+                    Broneeri
+                </button>
             </div>
         </div>
+    </div>
+    <div id="popup">
+        <Modal v-show="isModalVisible" @close="closeModal">
+            <template #header>
+                <h2 class="title2">Broneeri</h2>
+            </template>
+
+            <template #body>
+                <div class="valikud">
+                    <h2 class="title2">Vali teenus:</h2>
+                    <dropdown class="my-dropdown-toggle" :options="arrayOfObjects" :selected="object"
+                        v-on:updateOption="methodToRunOnSelect" :placeholder="'Select an Item'"
+                        :closeOnOutsideClick="true">
+                    </dropdown>
+                    <h2 class="title2">Asukoht:</h2>
+                    <input class="vali-asukoht" v-model="asukoht" placeholder="Vali asukoht" />
+                </div>
+
+                <div class="pulkparent">
+                    <div class="pikkpulk"></div>
+                </div>
+
+                <div class="calendar">
+                    <h2 class="title2">Siia tuleb ilus kalender! W.I.P</h2>
+                </div>
+
+                <div class="pulkparent">
+                    <div class="pikkpulk"></div>
+                </div>
+
+                <div class="reviews">
+                    <div class="actual-reviews">
+                        <div class="gentleman1">
+                            <img src="../assets/stellongero.jpeg" alt="Semu">
+                            <div class="info">
+                                <p>Koristab väga hästi!</p>
+                                <div class="stars">
+                                    <img class="star" src="../assets/star.svg">
+                                    <img class="star" src="../assets/star.svg">
+                                    <img class="star" src="../assets/star.svg">
+                                    <img class="star" src="../assets/star.svg">
+                                    <img class="star" src="../assets/star.svg">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="actual-reviews">
+                        <div class="gentleman1">
+                            <img src="../assets/MARKUS.jpg" alt="Semu">
+                            <div class="info">
+                                <p>midaaaa see olen mina ju</p>
+                                <div class="stars">
+                                    <img class="star" src="../assets/star.svg">
+                                    <img class="star" src="../assets/star.svg">
+                                    <img class="star" src="../assets/star.svg">
+                                    <img class="star" src="../assets/star.svg">
+                                    <img class="star" src="../assets/star.svg">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="actual-reviews">
+                        <div class="gentleman1">
+                            <img src="../assets/KERT.jpg" alt="Semu">
+                            <div class="info">
+                                <p>very cool very niice</p>
+                                <div class="stars">
+                                    <img class="star" src="../assets/star.svg">
+                                    <img class="star" src="../assets/star.svg">
+                                    <img class="star" src="../assets/star.svg">
+                                    <img class="star" src="../assets/star.svg">
+                                    <img class="star" src="../assets/star.svg">
+                                </div>
+                            </div>
+                        </div>
+                        <GreenButton label="Broneeri" to="/ostukorv" />
+                    </div>
+                </div>
+            </template>
+
+            <template #footer>
+                <p>Lisainfo! lisainfo? lisainfo. blablabla, lisainfo!</p>
+            </template>
+        </Modal>
     </div>
 </template>
 
@@ -120,4 +246,83 @@ p {
     filter: invert(85%) sepia(15%) saturate(1308%) hue-rotate(88deg) brightness(86%) contrast(89%);
     object-fit: fill;
 }
+.gentleman1 {
+    object-fit: cover;
+    border-radius: 7px;
+    display: flex;
+    justify-content: center;
+}
+
+.gentleman1 img {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 4rem;
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    align-items: left;
+    padding-left: 0.5rem;
+}
+
+.info .star {
+    width: 2rem;
+    height: 2rem;
+}
+
+.reviews {
+    padding: 1rem;
+}
+
+.reviews p {
+    margin-top: 0rem;
+    margin-bottom: 0.3rem;
+    margin-left: 0.2rem;
+    font-size: large;
+}
+
+.calendar {
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+.valikud {
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+.vali-asukoht {
+    border-radius: 5px;
+    background: #F0F0F0;
+    font-family: "Maven Pro";
+    height: 2rem;
+    width: 14.5rem;
+    font-size: 1rem;
+}
+
+.actual-reviews {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.btn {
+    background-color: #1C5E3B;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    text-decoration: none;
+    font-family: "Maven Pro" sans-serif;
+    box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+}
+
+.btn:hover {
+    background-color: #218838;
+    transition: 0.4s;
+  }
+
 </style>
