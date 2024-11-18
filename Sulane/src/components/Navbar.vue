@@ -1,30 +1,30 @@
 <script setup>
-import { ref, onMounted, watch } from 'vue';
+import { ref, onMounted, onUnmounted } from 'vue';
 
 const cartItemCount = ref(0);
 
 // Function to update cart count from SessionStorage
 const updateCartCount = () => {
   const cartData = sessionStorage.getItem('cart');
-  if (cartData) {
-    cartItemCount.value = JSON.parse(cartData).length;
-  } else {
-    cartItemCount.value = 0;
-  }
+  cartItemCount.value = cartData ? JSON.parse(cartData).length : 0;
 };
 
-// Update count when component mounts
-onMounted(() => {
+// Custom event handler for cart updates
+const handleCartUpdate = () => {
   updateCartCount();
-  
-  // Add event listener for storage changes
-  window.addEventListener('storage', updateCartCount);
-  window.addEventListener('cart-updated', updateCartCount);
+};
+
+onMounted(() => {
+  // Initial count update
+  updateCartCount();
+
+  // Add custom event listener
+  window.addEventListener('cart-updated', handleCartUpdate);
 });
 
-// Watch for SessionStorage changes
-watch(() => sessionStorage.getItem('cart'), () => {
-  updateCartCount();
+onUnmounted(() => {
+  // Clean up event listener
+  window.removeEventListener('cart-updated', handleCartUpdate);
 });
 </script>
 
@@ -45,8 +45,8 @@ watch(() => sessionStorage.getItem('cart'), () => {
     <div class="nupud">
       <div class="cart-container">
       <router-link :to="{ name: 'ostukorv' }"><img class="cart" src="../assets/cart-large-minimalistic 1.svg" />
-        <span v-if="cartItemCount > 0" class="cart-badge">{{ cartItemCount }}</span>
       </router-link>
+      <span v-if="cartItemCount > 0" class="cart-badge">{{ cartItemCount }}</span>
     </div>
       <img class="pulk" src="../assets/Navbar pulk.svg" />
       <router-link :to="{ name: 'login' }"><img class="user" src="../assets/user 1.svg" /> </router-link>

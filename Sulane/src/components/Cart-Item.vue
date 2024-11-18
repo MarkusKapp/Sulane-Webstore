@@ -1,4 +1,6 @@
 <script>
+
+
 export default {
   name: "CartItem",
   props: {
@@ -15,6 +17,11 @@ export default {
       required: true,
     },
   },
+  methods: {
+    handleRemove() {
+      this.removeFromCart(this.index);
+  },
+}
 };
 </script>
 
@@ -33,7 +40,7 @@ export default {
      <div class="HindJaDelete">
     <div class="Teenus">{{ item.price }} €</div>
     <div class="button">
-    <button  @click="removeFromCart(index)">
+    <button  @click="handleRemove">
       <img class="DeleteCartItem" src="../assets/User x.svg" />
     </button>
     </div>

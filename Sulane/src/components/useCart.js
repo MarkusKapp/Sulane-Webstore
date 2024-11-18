@@ -8,6 +8,7 @@ export function useCart() {
     const savedCart = sessionStorage.getItem('cart')
     if (savedCart) {
       cart.value = JSON.parse(savedCart)
+      window.dispatchEvent(new Event('cart-updated'))
     }
   })
 
@@ -16,6 +17,7 @@ export function useCart() {
     cart.value.push(product)
     // Save to SessionStorage
     sessionStorage.setItem('cart', JSON.stringify(cart.value))
+    window.dispatchEvent(new Event('cart-updated'))
     console.log(`Added ${product.name} to cart`)
   }
 
@@ -24,6 +26,7 @@ export function useCart() {
     cart.value.splice(index, 1)
     // Save to SessionStorage
     sessionStorage.setItem('cart', JSON.stringify(cart.value))
+    window.dispatchEvent(new Event('cart-updated'))
     console.log(`Removed item at index ${index} from cart`)
   }
 

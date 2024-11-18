@@ -5,7 +5,8 @@ import CartItem from '@/components/Cart-Item.vue';
 import AddToCart from '@/components/AddToCart.vue';
 import { useCart } from '@/components/useCart';
 
-const { cart, removeFromCart, getTotal } = useCart();
+
+const { cart, getTotal, removeFromCart } = useCart();
 </script>
 
 <template>

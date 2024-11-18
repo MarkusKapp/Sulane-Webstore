@@ -9,8 +9,15 @@ const products = ref([
   { id: 2, name: "Aknapesu", price: 15 },
   { id: 3, name: "Beni koristus", price: 20 },
 ]);
-
-const { cart, addToCart, removeFromCart, getTotal } = useCart();
+const addToCart = (product) => {
+  const currentCart = JSON.parse(sessionStorage.getItem('cart') || '[]');
+  currentCart.push(product);
+  sessionStorage.setItem('cart', JSON.stringify(currentCart));
+  
+  // Dispatch event to update cart count
+  window.dispatchEvent(new Event('cart-updated'));
+};
+const { cart, removeFromCart, getTotal } = useCart();
 </script>
 
 <template>
@@ -63,7 +70,6 @@ const { cart, addToCart, removeFromCart, getTotal } = useCart();
           <div class="LisaOstukorviParent">
             <p class="LisaOstukorvi" v-for="product in products" :key="product.id">
     {{ product.name }} - ${{ product.price }} 
-    {{ product.Aeg }}
     <AddToCart
       @click="addToCart(product)"
     />
