@@ -1,95 +1,61 @@
 <script>
+import { ref } from 'vue';
 import GreenButton from '@/components/GreenButton.vue';
 import Modal from '@/components/Modal.vue';
 import dropdown from '@/components/dropdown.vue';
-import { ref } from 'vue';
 import AddToCart from '@/components/AddToCart.vue';
-import { useCart } from '@/components/useCart';
+import { useCart } from '@/components/useCart.js';
 
 export default {
     name: 'teenused',
     components: {
-      Modal,
-      GreenButton,
-      dropdown,
+        Modal,
+        GreenButton,
+        dropdown,
     },
     data() {
-      return {
-        boolean: true,
-        isModalVisible: false,
-        products: [
-        { id: 1, name: "Maja koristus", price: 10 },
+        return {
+            boolean: true,
+            isModalVisible: false,
+            products: [
+                { id: 1, name: "Maja koristus", price: 10 },
                 { id: 2, name: "Aknapesu", price: 15 },
                 { id: 3, name: "Beni koristus", price: 20 },
             ],
             object: {
                 name: 'Vali teenus',
             },
-            const :addToCart = (product) => {
-                const currentCart = JSON.parse(sessionStorage.getItem('cart') || '[]');
-                currentCart.push(product);
-                sessionStorage.setItem('cart', JSON.stringify(currentCart));
-
-                // Dispatch event to update cart count
-                window.dispatchEvent(new Event('cart-updated'));
-            },
-            const :{ cart, removeFromCart, getTotal } = useCart(),
-
+            asukoht: '', // Missing property declaration
         };
     },
     methods: {
         methodToRunOnSelect(payload) {
             this.object = payload;
         },
-      showModal() {
-        this.isModalVisible = true;
-      },
-      closeModal() {
-        this.isModalVisible = false;
-      },
-      handleOptionUpdate(payload) {
-        this.selectedObject = payload;
-    }
-}
-  };
+        showModal() {
+            this.isModalVisible = true;
+        },
+        closeModal() {
+            this.isModalVisible = false;
+        },
+        handleOptionUpdate(payload) {
+            this.selectedObject = payload;
+        },
+        addToCart(product) {
+            const currentCart = JSON.parse(sessionStorage.getItem('cart') || '[]');
+            currentCart.push(product);
+            sessionStorage.setItem('cart', JSON.stringify(currentCart));
 
-export default {
-    name: 'teenused',
-    components: {
-      Modal,
-      GreenButton,
-      dropdown,
+            // Dispatch event to update cart count
+            window.dispatchEvent(new Event('cart-updated'));
+        },
     },
-    data() {
-      return {
-        boolean: true,
-        isModalVisible: false,
-        arrayOfObjects: [
-        { id: 1, name: 'Lihtkoristus - 3 dollar' },
-        { id: 2, name: 'Põhjalikum koristus - 6 dollar' },
-        { id: 3, name: 'Süvakoristus - 100 dollar' }
-          ],
-          object: {
-              name: 'Vali teenus',
-            }
-      };
+    setup() {
+        const { cart, removeFromCart, getTotal } = useCart();
+        return { cart, removeFromCart, getTotal };
     },
-    methods: {
-    methodToRunOnSelect(payload) {
-        this.object = payload;
-    },
-      showModal() {
-        this.isModalVisible = true;
-      },
-      closeModal() {
-        this.isModalVisible = false;
-      },
-      handleOptionUpdate(payload) {
-        this.selectedObject = payload;
-    }
-}
-  };
-  
+};
+
 </script>
 
 <template>
