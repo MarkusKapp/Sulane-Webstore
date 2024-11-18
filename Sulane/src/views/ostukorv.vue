@@ -27,7 +27,7 @@ const { cart, removeFromCart, getTotal } = useCart();
               :index="index"
               :removeFromCart="removeFromCart"
             />
-          </li>
+          </div>
         </ul>
       </div>
       <p v-else>Your cart is empty.</p>
