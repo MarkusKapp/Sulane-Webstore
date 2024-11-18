@@ -53,6 +53,43 @@ export default {
 }
   };
 
+export default {
+    name: 'teenused',
+    components: {
+      Modal,
+      GreenButton,
+      dropdown,
+    },
+    data() {
+      return {
+        boolean: true,
+        isModalVisible: false,
+        arrayOfObjects: [
+        { id: 1, name: 'Lihtkoristus - 3 dollar' },
+        { id: 2, name: 'Põhjalikum koristus - 6 dollar' },
+        { id: 3, name: 'Süvakoristus - 100 dollar' }
+          ],
+          object: {
+              name: 'Vali teenus',
+            }
+      };
+    },
+    methods: {
+    methodToRunOnSelect(payload) {
+        this.object = payload;
+    },
+      showModal() {
+        this.isModalVisible = true;
+      },
+      closeModal() {
+        this.isModalVisible = false;
+      },
+      handleOptionUpdate(payload) {
+        this.selectedObject = payload;
+    }
+}
+  };
+  
 </script>
 
 <template>
@@ -165,6 +202,92 @@ export default {
                 </div>
             </div>
         </div>
+    </div>
+    <div id="popup">
+        <Modal v-show="isModalVisible" @close="closeModal">
+            <template #header>
+                <h2 class="title2">Broneeri</h2>
+            </template>
+
+            <template #body>
+                <div class="valikud">
+                    <h2 class="title2">Vali teenus:</h2>
+                    <dropdown class="my-dropdown-toggle" :options="arrayOfObjects" :selected="object"
+                        v-on:updateOption="methodToRunOnSelect" :placeholder="'Select an Item'"
+                        :closeOnOutsideClick="true">
+                    </dropdown>
+                    <h2 class="title2">Asukoht:</h2>
+                    <input class="vali-asukoht" v-model="asukoht" placeholder="Vali asukoht" />
+                </div>
+
+                <div class="pulkparent">
+                    <div class="pikkpulk"></div>
+                </div>
+
+                <div class="calendar">
+                    <h2 class="title2">Siia tuleb ilus kalender! W.I.P</h2>
+                </div>
+
+                <div class="pulkparent">
+                    <div class="pikkpulk"></div>
+                </div>
+
+                <div class="reviews">
+                    <div class="actual-reviews">
+                        <div class="gentleman1">
+                            <img src="../assets/stellongero.jpeg" alt="Semu">
+                            <div class="info">
+                                <p>Koristab väga hästi!</p>
+                                <div class="stars">
+                                    <img class="star" src="../assets/star.svg">
+                                    <img class="star" src="../assets/star.svg">
+                                    <img class="star" src="../assets/star.svg">
+                                    <img class="star" src="../assets/star.svg">
+                                    <img class="star" src="../assets/star.svg">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="actual-reviews">
+                        <div class="gentleman1">
+                            <img src="../assets/MARKUS.jpg" alt="Semu">
+                            <div class="info">
+                                <p>midaaaa see olen mina ju</p>
+                                <div class="stars">
+                                    <img class="star" src="../assets/star.svg">
+                                    <img class="star" src="../assets/star.svg">
+                                    <img class="star" src="../assets/star.svg">
+                                    <img class="star" src="../assets/star.svg">
+                                    <img class="star" src="../assets/star.svg">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="actual-reviews">
+                        <div class="gentleman1">
+                            <img src="../assets/KERT.jpg" alt="Semu">
+                            <div class="info">
+                                <p>very cool very niice</p>
+                                <div class="stars">
+                                    <img class="star" src="../assets/star.svg">
+                                    <img class="star" src="../assets/star.svg">
+                                    <img class="star" src="../assets/star.svg">
+                                    <img class="star" src="../assets/star.svg">
+                                    <img class="star" src="../assets/star.svg">
+                                </div>
+                            </div>
+                        </div>
+                        <GreenButton label="Broneeri" to="/ostukorv" />
+                    </div>
+                </div>
+            </template>
+
+            <template #footer>
+                <p>Lisainfo! lisainfo? lisainfo. blablabla, lisainfo!</p>
+            </template>
+        </Modal>
     </div>
 </template>
 
