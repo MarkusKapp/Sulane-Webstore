@@ -1,61 +1,62 @@
 <script>
-import { ref } from 'vue';
 import GreenButton from '@/components/GreenButton.vue';
 import Modal from '@/components/Modal.vue';
 import dropdown from '@/components/dropdown.vue';
 import AddToCart from '@/components/AddToCart.vue';
-import { useCart } from '@/components/useCart.js';
+import { useCart } from '@/components/useCart';
 
 export default {
-    name: 'teenused',
-    components: {
-        Modal,
-        GreenButton,
-        dropdown,
-    },
-    data() {
-        return {
-            boolean: true,
-            isModalVisible: false,
-            products: [
-                { id: 1, name: "Maja koristus", price: 10 },
-                { id: 2, name: "Aknapesu", price: 15 },
-                { id: 3, name: "Beni koristus", price: 20 },
-            ],
-            object: {
-                name: 'Vali teenus',
-            },
-            asukoht: '', // Missing property declaration
-        };
-    },
-    methods: {
-        methodToRunOnSelect(payload) {
-            this.object = payload;
-        },
-        showModal() {
-            this.isModalVisible = true;
-        },
-        closeModal() {
-            this.isModalVisible = false;
-        },
-        handleOptionUpdate(payload) {
-            this.selectedObject = payload;
-        },
-        addToCart(product) {
-            const currentCart = JSON.parse(sessionStorage.getItem('cart') || '[]');
-            currentCart.push(product);
-            sessionStorage.setItem('cart', JSON.stringify(currentCart));
+  name: 'teenused',
+  components: {
+    Modal,
+    GreenButton,
+    dropdown,
+    AddToCart, // Make sure you add this component here
+  },
+  data() {
+    return {
+      boolean: true,
+      isModalVisible: false,
+      products: [
+        { id: 1, name: "Maja koristus", price: 10 },
+        { id: 2, name: "Aknapesu", price: 15 },
+        { id: 3, name: "Beni koristus", price: 20 },
+      ],
+      object: {
+        name: 'Vali teenus',
+      },
+      asukoht: '', // Add asukoht to data to ensure it binds to input
+      showPopup: false,
+    };
+  },
+  methods: {
+    addToCart(product) {
+      const currentCart = JSON.parse(sessionStorage.getItem('cart') || '[]');
+      currentCart.push(product);
+      sessionStorage.setItem('cart', JSON.stringify(currentCart));
+      window.dispatchEvent(new Event('cart-updated'));
+      this.showPopup = true;
 
-            // Dispatch event to update cart count
-            window.dispatchEvent(new Event('cart-updated'));
-        },
+      // Hide the popup after a short delay
+      setTimeout(() => {
+        this.showPopup = false;
+      }, 3000);
     },
-    setup() {
-        const { cart, removeFromCart, getTotal } = useCart();
-        return { cart, removeFromCart, getTotal };
+    methodToRunOnSelect(payload) {
+      this.object = payload;
     },
+    showModal() {
+      this.isModalVisible = true;
+    },
+    closeModal() {
+      this.isModalVisible = false;
+    },
+  },
+  setup() {
+    const { cart, removeFromCart, getTotal } = useCart();
+    return { cart, removeFromCart, getTotal };
+  },
 };
-
 </script>
 
 <template>
@@ -112,7 +113,7 @@ export default {
                             <AddToCart @click="addToCart(product)" />
                         </p>
                         <div v-if="showPopup"
-                            class="fixed top-4 right-4 bg-green-500 text-white px-4 py-2 rounded shadow-lg z-50 transition-all duration-300">
+                            class="fixed top-4 right 4 bg-green-500 text-white px-4 py-2 rounded shadow-lg z-50 transition-all duration-300">
                             Item added to cart!
                         </div>
                         <div id="popup">
@@ -419,4 +420,13 @@ p {
     transition: 0.4s;
   }
 
+.v-enter-active,
+.v-leave-active {
+  transition: opacity 0.5s ease;
+}
+
+.v-enter-from,
+.v-leave-to {
+  opacity: 0;
+}
 </style>

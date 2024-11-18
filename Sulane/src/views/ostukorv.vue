@@ -23,25 +23,25 @@ const { cart, getTotal, removeFromCart } = useCart();
       <div v-if="cart.length > 0">
         <ul>
           <div v-for="(item, index) in cart" :key="index">
-            <CartItem
-              :item="item"
-              :index="index"
-              :removeFromCart="removeFromCart"
-            />
+            <CartItem :item="item" :index="index" :removeFromCart="removeFromCart" />
           </div>
         </ul>
       </div>
       <p v-else>Your cart is empty.</p>
-      
-      
+
+
 
       <img class="Bar" src="../assets/Full-width.svg" />
       <div class="Total">
         <h3>Total: €{{ getTotal() }}</h3>
       </div>
       <div class="Navigatsioon">
-        <div class="Broneeri-nupp"><BroneeriButton label="Broneeri" to="/" /></div>
-        <div class="SirviTeenuseid-nupp"><SirviTeenuseidButton label="Sirvi teenuseid" to="/teenused" /></div>
+        <div class="Broneeri-nupp">
+          <BroneeriButton label="Broneeri" to="/" />
+        </div>
+        <div class="SirviTeenuseid-nupp">
+          <SirviTeenuseidButton label="Sirvi teenuseid" to="/teenused" />
+        </div>
       </div>
       <!-- ... rest of your template ... -->
     </div>
