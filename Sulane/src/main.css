@@ -20,6 +20,9 @@ a {
     text-decoration: none;
 }
 p, h1, h2 {
+    font-size: 28px;
+    font-weight: 400;
+    color: #FFF;
     font-family: "Maven Pro";
 }
 h3 {
@@ -27,4 +30,9 @@ h3 {
     font-family: "Maven Pro";
     font-size: 28px;
     font-weight: 400;
+}
+button {
+    border: none;
+    outline:none;
+    background-color: transparent;
 }

@@ -1,14 +1,13 @@
 <script setup>
 import { ref } from 'vue';
 import BlueButton from '@/components/BlueButton.vue';
-import CartItem from '@/components/Cart-Item.vue';
 import AddToCart from '@/components/AddToCart.vue';
 import { useCart } from '@/components/useCart';
 
 const products = ref([
-  { id: 1, name: "Product A", price: 10 },
-  { id: 2, name: "Product B", price: 15 },
-  { id: 3, name: "Product C", price: 20 },
+  { id: 1, name: "Maja koristus", price: 10 },
+  { id: 2, name: "Aknapesu", price: 15 },
+  { id: 3, name: "Beni koristus", price: 20 },
 ]);
 
 const { cart, addToCart, removeFromCart, getTotal } = useCart();
@@ -60,20 +59,22 @@ const { cart, addToCart, removeFromCart, getTotal } = useCart();
 
         <!-- Cart display with CartItem component -->
         <div>
-          <h3>Your Cart:</h3>
-          <ul>
-            <li v-for="product in products" :key="product.id">
-    {{ product.name }} - ${{ product.price }}
+          
+          <div class="LisaOstukorviParent">
+            <p class="LisaOstukorvi" v-for="product in products" :key="product.id">
+    {{ product.name }} - ${{ product.price }} 
+    {{ product.Aeg }}
     <AddToCart
-      
-      @click="addToCart(product); updateCartCount()"
-      
+      @click="addToCart(product)"
     />
-  </li>
-
-              
-            
-        </ul>
+    <div 
+      v-if="showPopup" 
+      class="fixed top-4 right-4 bg-green-500 text-white px-4 py-2 rounded shadow-lg z-50 transition-all duration-300"
+    >
+      Item added to cart!
+    </div>
+            </p>
+          </div>
 
         </div>
       </div>
@@ -158,5 +159,18 @@ p {
     width: 2rem;
     filter: invert(85%) sepia(15%) saturate(1308%) hue-rotate(88deg) brightness(86%) contrast(89%);
     object-fit: fill;
+}
+.LisaOstukorviParent {
+  display: flex;
+  flex-direction: column;
+}
+.v-enter-active,
+.v-leave-active {
+  transition: opacity 0.5s ease;
+}
+
+.v-enter-from,
+.v-leave-to {
+  opacity: 0;
 }
 </style>

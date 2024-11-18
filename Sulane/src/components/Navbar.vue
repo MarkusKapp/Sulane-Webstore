@@ -19,6 +19,7 @@ onMounted(() => {
   
   // Add event listener for storage changes
   window.addEventListener('storage', updateCartCount);
+  window.addEventListener('cart-updated', updateCartCount);
 });
 
 // Watch for SessionStorage changes
@@ -104,8 +105,8 @@ a :hover {
 .cart-badge {
   position: absolute;
   top: -8px;
-  right: -8px;
-  background-color: #62D095; /* Using your green color theme */
+  right: 5px;
+  background-color: hsla(249, 100%, 37%, 0.2); /* Using your green color theme */
   color: white;
   border-radius: 50%;
   padding: 2px 6px;

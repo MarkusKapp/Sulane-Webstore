@@ -25,18 +25,28 @@ export default {
       <img class="CartTag" src="../assets/CartTag.svg" />
       <div class="Teenus">
         <div class="title2">{{ item.name }}</div>
-        <div class="Ostukorv">{{ item.price }} €</div>
+        
       </div>
+      
     </div>
     <!-- Button to remove item from cart -->
-    <button @click="removeFromCart(index)">
+     <div class="HindJaDelete">
+    <div class="Teenus">{{ item.price }} €</div>
+    <div class="button">
+    <button  @click="removeFromCart(index)">
       <img class="DeleteCartItem" src="../assets/User x.svg" />
     </button>
+    </div>
+  </div>
   </div>
 </template>
 
 
 <style>
+.button {
+  outline: none;
+  background-color: transparent;
+}
 .Start {
   display: flex;
   flex-direction: row;
@@ -74,11 +84,11 @@ export default {
 }
 .Teenus {
   color: #FFF;
-    font-family: "Maven Pro";
-    font-size: 28px;
-    font-weight: 400;
+  font-family: "Maven Pro";
+  font-size: 28px;
+  font-weight: 400;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   margin-top: 0px;
   margin-bottom: 0px;
   color: white;
