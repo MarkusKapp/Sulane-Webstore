@@ -1,9 +1,10 @@
 <script setup>
 // Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from 'firebase/auth';
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword , signOut, onAuthStateChanged} from 'firebase/auth';
 import {onMounted, ref} from "vue";
 import axios from "axios";
+
 
 
 // TODO: VAJA MUUTA NAVBARI VÄLIMUST SISSELOGITUD KASUTAJA JAOKS
@@ -23,7 +24,9 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 
-
+// Track the user's authentication state
+const isUserLoggedIn = ref(false);
+const userEmail = ref("");
 
 //catching error
 // Helper function to map Firebase errors to user-friendly messages
@@ -154,11 +157,34 @@ function createExplosion(x, y) {
   setTimeout(() => explosionContainer.remove(), 1000);  // Adjust the timeout based on the GIF duration
 }
 
+// Watch for authentication state changes
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    isUserLoggedIn.value = true;
+    userEmail.value = user.email;
+  } else {
+    isUserLoggedIn.value = false;
+    userEmail.value = "";
+  }
+});
+
+// Logout function
+function handleLogout() {
+  signOut(auth)
+      .then(() => {
+        console.log("User logged out");
+        isUserLoggedIn.value = false;
+      })
+      .catch((error) => {
+        console.error("Error during logout:", error);
+      });
+}
+
 </script>
 
 <template>
   <div id="signup">
-      <form id="myForm">
+      <form  v-if="!isUserLoggedIn" id="myForm">
         <p style="color: antiquewhite;">Registreeri kasutajaks</p>
         <input type="text" id="signup_email" name="signup" placeholder="Meiliaadress" />
         <input type="password" id="signup_password" name="signup" placeholder="Parool" />
@@ -172,18 +198,51 @@ function createExplosion(x, y) {
 
   <div id = "login_existing">
     <form id="login_existing_user">
-      <p style="color: antiquewhite;">Logi sisse</p>
-      <input type="text" id="login_email" name="login_email" placeholder="Meiliaadress" />
-      <input type="password" id="login_password" name="login_password" placeholder="Parool" />
-      <input ref = "lgnbtn" id="login_btn" type="button" @click="existingLogin" value="Logi sisse" />
-      <input id="pls_btn" type="button" @click="existingLogin" value="Pls" />
+      <p v-if="!isUserLoggedIn" style="color: antiquewhite;">Logi sisse</p>
+      <input
+          v-if="!isUserLoggedIn"
+          type="text"
+          id="login_email"
+          name="login_email"
+          placeholder="Meiliaadress"
+      />
+      <input
+          v-if="!isUserLoggedIn"
+          type="password"
+          id="login_password"
 
 
+          name="login_password"
+          placeholder="Parool"
+      />
+      <input
+          v-if="!isUserLoggedIn"
+          ref="lgnbtn"
+          id="login_btn"
+          type="button"
+          @click="existingLogin"
+          value="Logi sisse"
+      />
+      <input
+          v-if="!isUserLoggedIn"
+          ref="pls_btn"
+          id="pls_btn"
+          type="button"
+          @click="existingLogin"
+          value="Pls"
+      />
+      <p v-if="isUserLoggedIn">Tere tulemast, {{ userEmail }}!</p>
+      <button
+          v-if="isUserLoggedIn"
+          id="logout_btn"
+          @click="handleLogout"
+          style="background-color: red; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 5px;"
+      >
+        Logi välja
+      </button>
     </form>
     <p id="login_error" class="error"></p>
-    <p id="login_success"></p> <!-- Success message for login -->
-
-
+    <p id="login_success"></p>
   </div>
 
 </template>
