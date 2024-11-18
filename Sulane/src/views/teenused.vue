@@ -68,15 +68,15 @@ export default {
             </div>
 
             <div class="content">
-                <h2 class="title2">Job title</h2>
+                <h2 class="title2">Luksuslik kodukoristus</h2>
                 <p>
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-                    eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim
-                    ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-                    aliquip ex ea commodo consequat. Duis aute irure dolor in
-                    reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
-                    pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-                    culpa qui officia deserunt mollit anim id est laborum.
+                    🌟 Puhtus, mis rõõmustab! 🌟
+                    Kas igapäevased toimetused võtavad kogu aja, ja koristamine jääb viimasele kohale? Usalda meid –
+                    professionaalne kodukoristusteenus aitab hoida Sinu kodu laitmatult puhtana! Olgu tegemist
+                    sügavpuhastuse, iganädalase hoolduskoristuse või erilise sündmuse eelse koristusega – meie
+                    hoolitseme kõige eest. Loo endale rohkem vaba aega ja naudi säravat kodu, mis on alati valmis
+                    külalisi vastu võtma! Broneeri juba täna ja koge erinevust! 🧹✨
+
                 </p>
             </div>
 
@@ -92,12 +92,13 @@ export default {
                     <img class="star" src="../assets/star.svg" />
                     <img class="star" src="../assets/star.svg" />
                 </div>
-                <p>
-                    tags: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-                    eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
-                    minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-                    aliquip ex ea commodo consequat.
-                </p>
+                <p class="tags">Märksõnad: kodukoristus, professionaalne koristusteenus, sügavpuhastus, iganädalane
+                    koristus, särav kodu,
+                    vaba aeg, hoolduskoristus, kodu puhtus, koristusabi, kvaliteetne teenus</p>
+                <button type="button" class="btn" @click="showModal">
+                    Broneeri
+                </button>
+
 
                 <!-- Cart display with CartItem component -->
                 <div>
@@ -249,13 +250,84 @@ p {
   display: flex;
   flex-direction: column;
 }
-.v-enter-active,
-.v-leave-active {
-  transition: opacity 0.5s ease;
+
+.gentleman1 {
+    object-fit: cover;
+    border-radius: 7px;
+    display: flex;
+    justify-content: center;
 }
 
-.v-enter-from,
-.v-leave-to {
-  opacity: 0;
+.gentleman1 img {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 4rem;
 }
+
+.info {
+    display: flex;
+    flex-direction: column;
+    align-items: left;
+    padding-left: 0.5rem;
+}
+
+.info .star {
+    width: 2rem;
+    height: 2rem;
+}
+
+.reviews {
+    padding: 1rem;
+}
+
+.reviews p {
+    margin-top: 0rem;
+    margin-bottom: 0.3rem;
+    margin-left: 0.2rem;
+    font-size: large;
+}
+
+.calendar {
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+.valikud {
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+.vali-asukoht {
+    border-radius: 5px;
+    background: #F0F0F0;
+    font-family: "Maven Pro";
+    height: 2rem;
+    width: 14.5rem;
+    font-size: 1rem;
+}
+
+.actual-reviews {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.btn {
+    background-color: #1C5E3B;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    text-decoration: none;
+    font-family: "Maven Pro" sans-serif;
+    box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+}
+
+.btn:hover {
+    background-color: #218838;
+    transition: 0.4s;
+  }
+
 </style>
