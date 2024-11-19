@@ -11,14 +11,14 @@ const { cart, getTotal, removeFromCart } = useCart();
 
 <template>
   <div class="Parent">
-    <div class="Ostukorvfr">
-      <div class="Pealkirjad">
-        <h2 class="title2">Teenus</h2>
-        <h2 class="Broneeringu-Aeg">Broneeringu aeg</h2>
-        <h2 class="Ostukorv">Hind</h2>
+    <div class="Ostukorvfr" >
+      <div class="Pealkirjad" >
+        <h2 class="title2"  v-if="cart.length > 0">Teenus</h2>
+        <h2 class="Broneeringu-Aeg"  v-if="cart.length > 0">Broneeringu aeg</h2>
+        <h2 class="Ostukorv"  v-if="cart.length > 0">Hind</h2>
       </div>
 
-      <img class="Bar" src="../assets/Full-width.svg" />
+      <img v-if="cart.length > 0" class="Bar" src="../assets/Full-width.svg" />
 
       <div v-if="cart.length > 0">
         <ul>
@@ -26,14 +26,15 @@ const { cart, getTotal, removeFromCart } = useCart();
             <CartItem :item="item" :index="index" :removeFromCart="removeFromCart" />
           </div>
         </ul>
+        
       </div>
-      <p v-else>Your cart is empty.</p>
+      <p v-else>Sinu ostukorv on tühi 😞 </p>
 
 
 
-      <img class="Bar" src="../assets/Full-width.svg" />
-      <div class="Total">
-        <h3>Total: €{{ getTotal() }}</h3>
+
+      <div v-if="cart.length > 0" class="Total">
+        <h3> Total: {{ getTotal() }} €</h3>
       </div>
       <div class="Navigatsioon">
         <div class="Broneeri-nupp">
@@ -57,7 +58,7 @@ ul {
   color: white;
   display: flex;
   justify-content: flex-end;  
-  padding-right: 125px;
+  padding-right: 140px;
   font-family: "Maven Pro";
   font-size: 28px;
   font-weight: 400;
@@ -70,13 +71,12 @@ ul {
 .Ostukorvfr {
   display: flex;
   flex-direction: column;
-  
-  justify-content: space-evenly;
+  justify-content: flex-end;
   border-radius: 0px 0px 42px 42px; 
   background: #041824;
   box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
   width: 75%;
-  min-height: 500px;
+
   height: 100%;
   flex-shrink: 0;
 }
@@ -130,5 +130,8 @@ ul {
   align-items: center;
   width: 100%;
   overflow: 0px;
+}
+p {
+  padding-left: 5px;
 }
 </style>
