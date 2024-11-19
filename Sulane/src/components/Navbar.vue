@@ -43,11 +43,17 @@ onUnmounted(() => {
 
 
     <div class="nupud">
+      <router-link :to="{ name: 'ostukorv' }">
       <div class="cart-container">
-      <router-link :to="{ name: 'ostukorv' }"><img class="cart" src="../assets/cart-large-minimalistic 1.svg" />
-      </router-link>
-      <span v-if="cartItemCount > 0" class="cart-badge">{{ cartItemCount }}</span>
+        
+        <span v-if="cartItemCount > 0" class="cart-badge">{{ cartItemCount }}</span>
+   
+      <img class="cart" src="../assets/cart-large-minimalistic 1.svg" />
     </div>
+      </router-link>
+      
+    
+    
       <img class="pulk" src="../assets/Navbar pulk.svg" />
       <router-link :to="{ name: 'login' }"><img class="user" src="../assets/user 1.svg" /> </router-link>
       <img class="pulk" src="../assets/Navbar pulk.svg" />

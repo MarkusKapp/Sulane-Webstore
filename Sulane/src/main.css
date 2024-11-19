@@ -26,12 +26,15 @@ p, h1, h2 {
     font-family: "Maven Pro";
 }
 h3 {
+    margin-bottom: 0px;
+    margin-top: 0px;
     color: #FFF;
     font-family: "Maven Pro";
     font-size: 28px;
     font-weight: 400;
 }
 button {
+    cursor: pointer;
     border: none;
     outline:none;
     background-color: transparent;
