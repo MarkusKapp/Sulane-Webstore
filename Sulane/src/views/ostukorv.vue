@@ -16,6 +16,7 @@ const { cart, getTotal, removeFromCart } = useCart();
         <h2 class="title2"  v-if="cart.length > 0">Teenus</h2>
         <h2 class="Broneeringu-Aeg"  v-if="cart.length > 0">Broneeringu aeg</h2>
         <h2 class="Ostukorv"  v-if="cart.length > 0">Hind</h2>
+        
       </div>
 
       <img v-if="cart.length > 0" class="Bar" src="../assets/Full-width.svg" />
@@ -28,7 +29,7 @@ const { cart, getTotal, removeFromCart } = useCart();
         </ul>
         
       </div>
-      <p v-else>Sinu ostukorv on tühi 😞 </p>
+      <p class="Empty" v-else>Sinu ostukorv on tühi 😞 </p>
 
 
 
@@ -76,7 +77,6 @@ ul {
   background: #041824;
   box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
   width: 75%;
-
   height: 100%;
   flex-shrink: 0;
 }

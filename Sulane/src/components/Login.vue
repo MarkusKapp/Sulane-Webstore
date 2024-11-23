@@ -179,7 +179,7 @@ import { getAuth, signInWithPopup, GoogleAuthProvider } from "firebase/auth";
 </template>
 
 
-<style>
+<style scoped>
 #login_btn {
   position: relative;
   transition: 0.3s;
