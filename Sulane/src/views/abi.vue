@@ -54,6 +54,17 @@
     flex-direction: row;
     padding: 3rem;
   }
+  .left {
+    flex-direction: row-reverse;
+  }
+  @media (max-width: 850px) {
+    .feature {
+      flex-direction: column-reverse;
+    }
+    .feature .left {
+      flex-direction: column-reverse;
+    }
+  }
   p {
     caret-color: transparent;
     color: #F0F0F0;
@@ -69,9 +80,6 @@
   .more_info .title {
     font-weight: bold;
     font-size: 1.25rem;
-  }
-  .left {
-    flex-direction: row-reverse;
   }
   .name {
     font-weight: bold;
