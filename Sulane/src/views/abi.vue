@@ -57,7 +57,7 @@
   .left {
     flex-direction: row-reverse;
   }
-  @media (max-width: 800px) {
+  @media (max-width: 850px) {
     .feature {
       flex-direction: column-reverse;
     }
