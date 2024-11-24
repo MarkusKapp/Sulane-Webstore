@@ -2,7 +2,6 @@
 import BroneeriButton from '@/components/BroneeriButton.vue';
 import SirviTeenuseidButton from '@/components/SirviTeenuseidButton.vue';
 import CartItem from '@/components/Cart-Item.vue';
-import AddToCart from '@/components/AddToCart.vue';
 import { useCart } from '@/components/useCart';
 
 
@@ -15,11 +14,9 @@ const { cart, getTotal, removeFromCart } = useCart();
       <div class="Pealkirjad" v-if="cart.length > 0">
         <h2 class="title2">Teenus</h2>
         <h2 class="Broneeringu-Aeg">Broneeringu aeg</h2>
+        <h2 class="asd">Broneeringu aeg</h2>
         <h2 class="Ostukorv">Hind</h2>
-
-      </div>
-      <div v-if="cart.length > 0" class="pulkparent">
-        <div class="pikkpulk"></div>
+        
       </div>
 
 
@@ -37,14 +34,14 @@ const { cart, getTotal, removeFromCart } = useCart();
 
 
       <div v-if="cart.length > 0" class="Total">
-        <h3> Total: {{ getTotal() }} €</h3>
+        <h3> Kogusumma: {{ getTotal() }} €</h3>
       </div>
       <div class="Navigatsioon">
         <div class="Broneeri-nupp">
           <BroneeriButton label="Broneeri" to="/" />
         </div>
         <div class="SirviTeenuseid-nupp">
-          <SirviTeenuseidButton label="Sirvi teenuseid" to="/teenused" />
+          <SirviTeenuseidButton label="Teenused" to="/teenused" />
         </div>
       </div>
       <!-- ... rest of your template ... -->
@@ -53,22 +50,33 @@ const { cart, getTotal, removeFromCart } = useCart();
 </template>
 
 <style scoped>
+.asd {
+  opacity: 0;
+}
+@media (max-width: 850px) {
+  .Pealkirjad
+   {
+    padding: 0px 35px 0px 55px !important;
+  }
+}
+@media (max-width: 850px) {
+  .Broneeringu-Aeg
+   {
+    display: none !important;
+  }
+}
+@media (max-width: 850px) {
+  .Ostukorvfr {
+    min-width: 23rem;
+  }
+}
+@media (max-width: 850px) {
+  .Total {
+    padding-right: 30px !important;
+  }
+}
 ul {
   padding-inline-start: 0px;
-}
-
-.pulkparent {
-  position: relative;
-  left: 50%;
-  transform: translateX(-50%);
-  background-color: White;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding-top: 1px;
-  padding-bottom: 1px;
-  width: 97%;
-  padding-left: 1rem;
 }
 
 .Total {
@@ -108,6 +116,7 @@ ul {
 }
 
 .Pealkirjad {
+  border-bottom: 3px solid #62D095;
   gap: 0px;
   padding: 0px 145px 0px 55px;
   display: flex;
@@ -144,7 +153,7 @@ ul {
 }
 
 .Broneeringu-Aeg {
-  padding-right: 265px
+  padding-right: 0;
 }
 
 .Bar {

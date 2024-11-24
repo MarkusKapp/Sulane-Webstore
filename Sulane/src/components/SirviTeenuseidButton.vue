@@ -22,6 +22,14 @@
 </script>
   
 <style scoped>
+@media screen and (max-width: 850px) {
+  .SirviTeenuseid-button button {
+    width: 170px !important;
+    height: 70px !important;
+    font-size: 28px !important;
+    border-radius: 0px 42px 0px 42px !important;
+  }
+}
   .SirviTeenuseid-button button {
     caret-color: transparent;
     border-radius: 0px 42px 0px 42px;
