@@ -55,44 +55,19 @@ export default {
 
 
 <style scoped>
-
 .pulkparent {
-  position: relative; 
-left: 50%;
-transform: translateX(-50%);
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
   background-color: White;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-top: 2px;
-  padding-bottom: 2px;
+  padding-top: 1px;
+  padding-bottom: 1px;
   width: 97%;
   padding-left: 1rem;
 
-}
-
-.pikkpulk {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 80%;
-  height: 1px;
-  border-radius: 0px;
-}
-
-.bars {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  height: 3.3px;
-  align-items: center;
-  width: 100%;
-  overflow: 0px;
-}
-
-.bar {
-  display: flex;
-  flex-direction: row;
 }
 
 .button {
