@@ -6,6 +6,11 @@
         this.$emit('close');
       },
     },
+    data () {
+      return {
+        showPopup: false,
+      }
+    }
   };
 </script>
 
@@ -54,7 +59,7 @@
     bottom: 0;
     left: 0;
     right: 0;
-    background-color: rgba(0, 0, 0, 0.3);
+    background-color: rgba(0, 0, 0, 0.4);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -92,6 +97,12 @@
     position: relative;
     padding: 20px 10px;
     display: flex;
+  }
+
+  @media (max-width: 1000px) {
+    .modal-body {
+      flex-direction: column;
+    }
   }
 
   .btn-close {

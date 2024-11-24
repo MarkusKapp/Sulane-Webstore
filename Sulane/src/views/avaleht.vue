@@ -45,15 +45,22 @@ h2 {
     font-weight: bold;
     font-size: 30px;
     }
+
 .biggest-frame {
     display: flex;
     justify-content: center;
     gap: 3rem;
 }
+@media (max-width:850px) {
+    .biggest-frame {
+        flex-direction: column;
+    }
+}
 h1 {
     color: #F0F0F0;
     font-family: "Maven Pro";
     font-weight: bold;
+    text-align: center;
 }
 .toootsijale {
     background:#095E86;

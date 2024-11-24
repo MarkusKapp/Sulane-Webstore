@@ -1,14 +1,11 @@
 <template>
-    <dropdown class="my-dropdown-toggle"
-            :options="products" 
-            :selected="object" 
-            v-on:updateOption="methodToRunOnSelect" 
-            :placeholder="'Select an Item'"
-            :closeOnOutsideClick="true">
+    <dropdown class="my-dropdown-toggle" :options="products" :selected="object" v-on:updateOption="methodToRunOnSelect"
+       :closeOnOutsideClick="true">
     </dropdown>
 </template>
 <script>
 import dropdown from 'vue-dropdowns';
+import { useCart } from '@/components/useCart';
 
 export default {
         data() {  
@@ -19,8 +16,9 @@ export default {
                 { id: 3, name: 'Option 3', price: 10 }
             ],
             object: {
-              name: 'yippee',
-            }
+              name: 'Placeholder select',
+            },
+            showPopup: false,
           }
         },
         components: {
@@ -28,10 +26,30 @@ export default {
         },
 
         methods: {
-          methodToRunOnSelect(payload) {
-            this.object = payload;
-          }
-        }
+          addToCart(product) {
+            const currentCart = JSON.parse(sessionStorage.getItem('cart') || '[]');
+            currentCart.push(product);
+            sessionStorage.setItem('cart', JSON.stringify(currentCart));
+            window.dispatchEvent(new Event('cart-updated'));
+            this.showPopup = true;
+
+            // Hide the popup after a short delay
+            setTimeout(() => {
+                this.showPopup = false;
+            }, 1000);
+          },
+          methodToRunOnSelect(product) {
+            this.object = product;
+            this.addToCart(product);
+          },
+          handleOptionUpdate(product) {
+            this.selectedObject = product;
+          },
+  },
+  setup() {
+    const { cart, removeFromCart, getTotal } = useCart();
+    return { cart, removeFromCart, getTotal };
+  },
       }
 </script>
 
@@ -40,16 +58,6 @@ export default {
   border-radius: 5px;
   background: #F0F0F0;
   font-family: "Maven Pro";
-  width: 15rem;
-  ::v-deep .dropdown-toggle {
-    color: tomato;
-    font-size: 1rem;
-    font-weight: 800;
-
-  }
-
-  ::v-deep .dropdown-toggle-placeholder {
-    color: #c4c4c4;
-  }
+  width: 20rem;
 }
 </style>

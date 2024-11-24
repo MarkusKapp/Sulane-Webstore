@@ -25,31 +25,23 @@ export default {
             object: {
                 name: 'Vali teenus',
             },
-            asukoht: '', // Add asukoht to data to ensure it binds to input
             showPopup: false,
+
+    
         };
     },
     methods: {
-        addToCart(product) {
-            const currentCart = JSON.parse(sessionStorage.getItem('cart') || '[]');
-            currentCart.push(product);
-            sessionStorage.setItem('cart', JSON.stringify(currentCart));
-            window.dispatchEvent(new Event('cart-updated'));
-            this.showPopup = true;
-
-            // Hide the popup after a short delay
-            setTimeout(() => {
-                this.showPopup = false;
-            }, 1000);
-        },
-        methodToRunOnSelect(payload) {
-            this.object = payload;
+        methodToRunOnSelect(product) {
+            this.object = product;
         },
         showModal() {
             this.isModalVisible = true;
         },
         closeModal() {
             this.isModalVisible = false;
+        },
+        handleOptionUpdate(product) {
+            this.selectedObject = product;
         },
     },
     setup() {
@@ -67,9 +59,6 @@ export default {
                 <h2 class="title2">Worker McSulane</h2>
             </div>
 
-            <div class="pulkparent">
-                <div class="pikkpulk"></div>
-            </div>
 
             <div class="content">
                 <h2 class="title2">Luksuslik kodukoristus</h2>
@@ -82,14 +71,6 @@ export default {
                     külalisi vastu võtma! Broneeri juba täna ja koge erinevust! 🧹✨
 
                 </p>
-                <h2 v-if="showPopup"
-                            class="PopupAddedToCart">
-                            Item added to cart!
-            </h2>
-            </div>
-
-            <div class="pulkparent">
-                <div class="pikkpulk"></div>
             </div>
 
             <div class="extras">
@@ -107,156 +88,86 @@ export default {
                     Broneeri
                 </button>
 
+                <div id="popup">
+                    <Modal v-show="isModalVisible" @close="closeModal">
+                        <template #header>
+                            <h2 class="title2">Broneeri</h2>
+                        </template>
 
-                <!-- Cart display with CartItem component -->
-                <div>
-                    
-                    <div class="LisaOstukorviParent">
-                        
-                        <p class="LisaOstukorvi" v-for="product in products" :key="product.id">
-                            {{ product.name }} - ${{ product.price }}
-                            <AddToCart @click="addToCart(product)" />
-                        </p>
-                        
-                        <div id="popup">
-                            <Modal v-show="isModalVisible" @close="closeModal">
-                                <template #header>
-                                    <h2 class="title2">Broneeri</h2>
-                                </template>
+                        <template #body>
+                            <div class="valikud">
+                                <h2 class="title2">Vali teenus:</h2>
+                                <dropdown :options="products" :selected="object"
+                                    >
+                                </dropdown>
+                                <div>
+                                    <h2 v-show="showPopup" v-on:updateOption="methodToRunOnSelect"> asdadasdasdasda</h2>
+                                </div>
+                            </div>
 
-                                <template #body>
-                                    <div class="valikud">
-                                        <h2 class="title2">Vali teenus:</h2>
-                                        <dropdown class="my-dropdown-toggle" :options="products" :selected="object"
-                                            v-on:updateOption="methodToRunOnSelect" :placeholder="'Select an Item'"
-                                            :closeOnOutsideClick="true">
-                                        </dropdown>
-                                        <h2 class="title2">Asukoht:</h2>
-                                        <input class="vali-asukoht" v-model="asukoht" placeholder="Vali asukoht" />
-                                    </div>
+                            <div class="calendar">
+                                <h2 class="title2">Siia tuleb ilus kalender! W.I.P</h2>
+                            </div>
 
-                                    <div class="pulkparent">
-                                        <div class="pikkpulk"></div>
-                                    </div>
-
-                                    <div class="calendar">
-                                        <h2 class="title2">Siia tuleb ilus kalender! W.I.P</h2>
-                                    </div>
-
-                                    <div class="pulkparent">
-                                        <div class="pikkpulk"></div>
-                                    </div>
-
-                                    <div class="reviews">
-                                        <div class="actual-reviews">
-                                            <div class="gentleman1">
-                                                <img src="../assets/stellongero.jpeg" alt="Semu">
-                                                <div class="info">
-                                                    <p>Koristab väga hästi!</p>
-                                                    <div class="stars">
-                                                        <img class="star" src="../assets/star.svg">
-                                                        <img class="star" src="../assets/star.svg">
-                                                        <img class="star" src="../assets/star.svg">
-                                                        <img class="star" src="../assets/star.svg">
-                                                        <img class="star" src="../assets/star.svg">
-                                                    </div>
-                                                </div>
+                            <div class="reviews">
+                                <div class="actual-reviews">
+                                    <div class="gentleman1">
+                                        <img src="../assets/stellongero.jpeg" alt="Semu">
+                                        <div class="info">
+                                            <p>Koristab väga hästi!</p>
+                                            <div class="stars">
+                                                <img class="star" src="../assets/star.svg">
+                                                <img class="star" src="../assets/star.svg">
+                                                <img class="star" src="../assets/star.svg">
+                                                <img class="star" src="../assets/star.svg">
+                                                <img class="star" src="../assets/star.svg">
                                             </div>
                                         </div>
                                     </div>
-                                </template>
-                            </Modal>
-                        </div>
-                    </div>
+                                </div>
+
+                                <div class="actual-reviews">
+                                    <div class="gentleman1">
+                                        <img src="../assets/MARKUS.jpg" alt="Semu">
+                                        <div class="info">
+                                            <p>wtf mina ju</p>
+                                            <div class="stars">
+                                                <img class="star" src="../assets/star.svg">
+                                                <img class="star" src="../assets/star.svg">
+                                                <img class="star" src="../assets/star.svg">
+                                                <img class="star" src="../assets/star.svg">
+                                                <img class="star" src="../assets/star.svg">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="actual-reviews">
+                                    <div class="gentleman1">
+                                        <img src="../assets/KERT.jpg" alt="Semu">
+                                        <div class="info">
+                                            <p>very cool very niice</p>
+                                            <div class="stars">
+                                                <img class="star" src="../assets/star.svg">
+                                                <img class="star" src="../assets/star.svg">
+                                                <img class="star" src="../assets/star.svg">
+                                                <img class="star" src="../assets/star.svg">
+                                                <img class="star" src="../assets/star.svg">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <GreenButton label="Broneeri" to="/ostukorv" />
+                                </div>
+                            </div>
+                        </template>
+
+                        <template #footer>
+                            <p>Lisainfo! lisainfo? lisainfo. blablabla, lisainfo!</p>
+                        </template>
+                    </Modal>
                 </div>
             </div>
         </div>
-    </div>
-    <div id="popup">
-        <Modal v-show="isModalVisible" @close="closeModal">
-            <template #header>
-                <h2 class="title2">Broneeri</h2>
-            </template>
-
-            <template #body>
-                <div class="valikud">
-                    <h2 class="title2">Vali teenus:</h2>
-                    <dropdown class="my-dropdown-toggle" :options="arrayOfObjects" :selected="object"
-                        v-on:updateOption="methodToRunOnSelect" :placeholder="'Select an Item'"
-                        :closeOnOutsideClick="true">
-                    </dropdown>
-                    <h2 class="title2">Asukoht:</h2>
-                    <input class="vali-asukoht" v-model="asukoht" placeholder="Vali asukoht" />
-                </div>
-
-                <div class="pulkparent">
-                    <div class="pikkpulk"></div>
-                </div>
-
-                <div class="calendar">
-                    <h2 class="title2">Siia tuleb ilus kalender! W.I.P</h2>
-                </div>
-
-                <div class="pulkparent">
-                    <div class="pikkpulk"></div>
-                </div>
-
-                <div class="reviews">
-                    <div class="actual-reviews">
-                        <div class="gentleman1">
-                            <img src="../assets/stellongero.jpeg" alt="Semu">
-                            <div class="info">
-                                <p>Koristab väga hästi!</p>
-                                <div class="stars">
-                                    <img class="star" src="../assets/star.svg">
-                                    <img class="star" src="../assets/star.svg">
-                                    <img class="star" src="../assets/star.svg">
-                                    <img class="star" src="../assets/star.svg">
-                                    <img class="star" src="../assets/star.svg">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="actual-reviews">
-                        <div class="gentleman1">
-                            <img src="../assets/MARKUS.jpg" alt="Semu">
-                            <div class="info">
-                                <p>midaaaa see olen mina ju</p>
-                                <div class="stars">
-                                    <img class="star" src="../assets/star.svg">
-                                    <img class="star" src="../assets/star.svg">
-                                    <img class="star" src="../assets/star.svg">
-                                    <img class="star" src="../assets/star.svg">
-                                    <img class="star" src="../assets/star.svg">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="actual-reviews">
-                        <div class="gentleman1">
-                            <img src="../assets/KERT.jpg" alt="Semu">
-                            <div class="info">
-                                <p>very cool very niice</p>
-                                <div class="stars">
-                                    <img class="star" src="../assets/star.svg">
-                                    <img class="star" src="../assets/star.svg">
-                                    <img class="star" src="../assets/star.svg">
-                                    <img class="star" src="../assets/star.svg">
-                                    <img class="star" src="../assets/star.svg">
-                                </div>
-                            </div>
-                        </div>
-                        <GreenButton label="Broneeri" to="/ostukorv" />
-                    </div>
-                </div>
-            </template>
-
-            <template #footer>
-                <p>Lisainfo! lisainfo? lisainfo. blablabla, lisainfo!</p>
-            </template>
-        </Modal>
     </div>
 </template>
 
@@ -265,6 +176,14 @@ export default {
     padding-top: 4rem;
     padding-left: 4rem;
     padding-right: 4rem;
+}
+
+@media (max-width: 1000px) {
+    .grandparent {
+        padding-top: 2rem;
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
 }
 
 .parent {
@@ -295,14 +214,52 @@ export default {
     border-radius: 7px;
 }
 
+@media (max-width: 1000px) {
+    .worker-info {
+        min-height: 20rem;
+    }
+}
+
 .content {
     padding: 1rem;
     padding-left: 2rem;
     padding-right: 2rem;
+    text-align: justify;
+    text-justify: inter-word;
+    position: relative;
+}
+
+.content::after, .content::before {
+    content: "";
+    position: absolute;
+    top: 1rem;
+    height: 90%;
+    width: 4px;
+    background-color: #62D095;
+    border-radius: 7px;
+}
+
+.content::before {
+    left: 0;
+}
+
+.content::after {
+    right: 0;
 }
 
 .content .title2 {
     font-size: 2rem;
+}
+
+@media (max-width: 1000px) {
+    .content::after, .content::before {
+        width: 0;
+    }
+
+    .content {
+        border-bottom: 4px solid #62D095;
+        border-top: 4px solid #62D095;
+    }
 }
 
 p {
@@ -333,7 +290,12 @@ p {
     padding-left: 2rem;
     padding-right: 2rem;
     align-items: center;
-    justify-content: space-evenly;
+    text-align: justify;
+    text-justify: inter-word;
+}
+
+.tags {
+    padding: 1rem;
 }
 
 .stars {
@@ -343,6 +305,16 @@ p {
     flex-direction: row;
     justify-content: flex-start;
 
+}
+
+@media (max-width: 1000px) {
+    .extras .star {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    .extras .stars {
+        justify-content: center;
+    }
 }
 
 .star {
@@ -386,6 +358,9 @@ p {
     height: 2rem;
 }
 
+.info p {
+    max-width: 15rem;
+}
 .reviews {
     padding: 1rem;
 }
@@ -400,26 +375,55 @@ p {
 .calendar {
     padding-left: 1rem;
     padding-right: 1rem;
+    position: relative;
+    min-height: 20rem;
 }
+
+.calendar::after,
+.calendar::before {
+    content: "";
+    position: absolute;
+    top: 1rem;
+    height: 90%;
+    width: 4px;
+    background-color: #62D095;
+    border-radius: 7px;
+}
+.calendar::before {
+    left: 0;
+}
+
+.calendar::after {
+    right: 0;
+}
+
+@media (max-width: 1000px) {
+    .calendar::after, .calendar::before {
+        width: 0;
+    }
+
+    .calendar {
+        border-bottom: 4px solid #62D095;
+        border-top: 4px solid #62D095;
+    }
+}
+
 
 .valikud {
     padding-left: 1rem;
     padding-right: 1rem;
+    min-height: 13rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
-.vali-asukoht {
-    border-radius: 5px;
-    background: #F0F0F0;
-    font-family: "Maven Pro";
-    height: 2rem;
-    width: 14.5rem;
-    font-size: 1rem;
-}
 
 .actual-reviews {
     display: flex;
     flex-direction: column;
     align-items: center;
+    padding-left: 1rem;
 }
 
 .btn {
@@ -454,6 +458,34 @@ p {
 .PopupAddedToCart {
     color: #62D095;
     transition: 0.4s;
+}
+
+@media (max-width: 1000px) {
+    .pikkpulk {
+        height: 4px;
+        width: 100%;
+    }
+    .pulkparent {
+        padding-top: 0rem;
+        padding-bottom: 0rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    .extras {
+        width: 80%;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    .parent {
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .worker-info {
+        border-bottom: #62D095;
+        height: 4px;
+        
+    }
 }
 
 </style>

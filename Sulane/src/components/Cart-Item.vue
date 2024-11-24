@@ -55,7 +55,7 @@ export default {
 </template>
 
 
-<style>
+<style scoped>
 .pulkparent {
   background-color: White;
   display: flex;
