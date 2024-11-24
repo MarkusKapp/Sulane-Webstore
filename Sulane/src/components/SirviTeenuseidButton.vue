@@ -24,7 +24,7 @@
 <style scoped>
   .SirviTeenuseid-button button {
     caret-color: transparent;
-    border-radius: 0px 0px 0px 42px;
+    border-radius: 0px 42px 0px 42px;
     background-color: #095E86;
     color: white;
     border: none;

@@ -21,6 +21,7 @@ export default {
                 { id: 1, name: "Maja koristus", price: 10 },
                 { id: 2, name: "Aknapesu", price: 15 },
                 { id: 3, name: "Beni koristus", price: 20 },
+                
             ],
             object: {
                 name: 'Vali teenus',

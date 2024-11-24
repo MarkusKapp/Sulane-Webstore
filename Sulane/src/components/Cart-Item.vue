@@ -51,39 +51,23 @@ export default {
     <div class="pikkpulk"></div>
   </div>
 
-
 </template>
 
 
 <style scoped>
 .pulkparent {
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
   background-color: White;
   display: flex;
-  align-items: stretch;
-  padding-top: 2px;
-  padding-bottom: 2px;
-}
-
-.pikkpulk {
-  
-  width: 100¤;
-  height: 1px;
-  border-radius: 0px;
-}
-
-.bars {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  height: 3.3px;
   align-items: center;
-  width: 100%;
-  overflow: 0px;
-}
+  justify-content: center;
+  padding-top: 1px;
+  padding-bottom: 1px;
+  width: 97%;
+  padding-left: 1rem;
 
-.bar {
-  display: flex;
-  flex-direction: row;
 }
 
 .button {
@@ -110,6 +94,7 @@ export default {
   align-items: center;
   gap: 30px;
   flex-shrink: 0;
+  padding-left: 1rem;
 }
 
 .DeleteCartItem {
