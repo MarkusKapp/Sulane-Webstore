@@ -24,7 +24,7 @@
 <style scoped>
   .Broneeri-button button {
     caret-color: transparent;
-    border-radius: 0px 0px 42px 0px;
+    border-radius: 42px 0px 42px 0px;
     background-color: #1C5E3B;
     color: white;
     border: none;
