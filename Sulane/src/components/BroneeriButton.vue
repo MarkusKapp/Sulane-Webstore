@@ -22,6 +22,15 @@
 </script>
   
 <style scoped>
+@media screen and (max-width: 850px) {
+  .Broneeri-button button {
+    width: 170px !important;
+    height: 70px !important;
+    font-size: 28px !important;
+    border-radius: 42px 0px 42px 0px !important;
+  }
+}
+
   .Broneeri-button button {
     caret-color: transparent;
     border-radius: 42px 0px 42px 0px;

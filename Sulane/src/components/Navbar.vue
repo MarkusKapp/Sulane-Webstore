@@ -112,15 +112,15 @@ onUnmounted(() => {
               </div>
             </router-link>
 
-              <div class="pulkparent">
-    <div class="pikkpulk"></div>
-  </div>
+            <div class="pulkparent">
+              <div class="pikkpulk"></div>
+            </div>
             <router-link :to="{ name: 'login' }">
               <img class="user" src="../assets/user 1.svg" />
             </router-link>
             <div class="pulkparent">
-    <div class="pikkpulk"></div>
-  </div>
+              <div class="pikkpulk"></div>
+            </div>
             <router-link :to="{ name: 'abi' }">
               <img class="help" src="../assets/help circle.svg" />
             </router-link>
@@ -136,6 +136,7 @@ onUnmounted(() => {
   margin-left: auto;
   padding-right: 10px;
 }
+
 .navbarfr {
   display: flex;
   justify-content: space-between;
@@ -156,9 +157,10 @@ onUnmounted(() => {
   padding-top: 1.5px;
   padding-bottom: 1.5px;
   width: 85%;
-  
+
 
 }
+
 #navigation {
   display: flex;
 
@@ -332,27 +334,27 @@ a :hover {
 }
 
 .cart-container {
-  display: flex;
+  position: relative;
 }
 
 .cart-badge {
   position: absolute;
   top: -8px;
-  right: 5px;
+  right: -5px;
   background-color: hsla(249, 100%, 37%, 0.2);
   /* Using your green color theme */
   color: white;
   border-radius: 50%;
   padding: 2px 6px;
   font-size: 12px;
-  min-width: 16px;
+  min-width: 12px;
   height: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: "MavenPro-Bold", sans-serif;
   font-weight: bold;
-  border: 2px solid #09a4ec;
+
   /* Makes badge stand out from navbar */
 }
 </style>
