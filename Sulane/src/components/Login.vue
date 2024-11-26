@@ -5,7 +5,7 @@ import {onMounted, ref} from "vue";
 import axios from "axios";
 import {auth} from "@/firebase.js";
 import {useAuth} from "@/utils/UseAuth.js";
-import { getErrorMessage } from "@/utils/errorMessages.js";
+import { getErrorMessage } from "@/utils/ErrorMessagesEstonian.js";
 
 // Track the user's authentication state
 const { isUserLoggedIn, userEmail } = useAuth();
@@ -125,18 +125,17 @@ import { getAuth, signInWithPopup, GoogleAuthProvider } from "firebase/auth";
 </script>
 
 
-
-
 <template>
-
-
-  <div id = "login_existing">
+  <div id="login_existing" class="login-section">
     <form id="login_existing_user">
-      <p v-if="!isUserLoggedIn" style="color: whitesmoke;">Logi sisse</p>
-      <img v-if="!isUserLoggedIn" class ="googleDeBunkers"  src="../assets/google-icon.png" alt="login with google"
-           type="button" @click="googleLogin"/>
-
-
+      <p v-if="!isUserLoggedIn" class="login-text">Logi sisse</p>
+      <img
+          v-if="!isUserLoggedIn"
+          class="google-button"
+          src="../assets/google-icon.png"
+          alt="Login with Google"
+          @click="googleLogin"
+      />
       <input
           v-if="!isUserLoggedIn"
           type="text"
@@ -148,8 +147,6 @@ import { getAuth, signInWithPopup, GoogleAuthProvider } from "firebase/auth";
           v-if="!isUserLoggedIn"
           type="password"
           id="login_password"
-
-
           name="login_password"
           placeholder="Parool"
       />
@@ -170,41 +167,25 @@ import { getAuth, signInWithPopup, GoogleAuthProvider } from "firebase/auth";
           value="Pls"
       />
     </form>
-    <p id="login_error" class="error"></p>
-    <p id="login_success"></p>
+    <p id="login_error" class="error-message"></p>
+    <p id="login_success" class="success-message"></p>
   </div>
-
-
-
 </template>
 
-
 <style scoped>
-#login_btn {
-  position: relative;
-  transition: 0.3s;
+/* General styling */
+body {
+  background-color: #090806; /* Background color */
+  color: #ffffff; /* Text color */
 }
 
-#pls_btn {
-  position: fixed;         /* Keeps the button fixed in place */
-  bottom: 20px;            /* Distance from the bottom of the screen */
-  right: 20px;             /* Distance from the right edge of the screen */
-  background-color: white; /* White background */
-  color: black;            /* Black text for contrast */
-  border: 1px solid white; /* Border to match background */
-  padding: 10px 20px;      /* Padding to make the button larger */
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); /* Slight shadow for visibility */
-  border-radius: 5px;      /* Rounded corners */
-  font-weight: bold;       /* Bold text */
-}
-
-#pls_btn:hover {
-  background-color: #f0f0f0; /* Light gray on hover for effect */
-}
-
-.googleDeBunkers{
-  justify-content: flex-end;
-  align-items: flex-end;
+.login-section {
+  padding: 2rem;
+  background-color: #0b6c99; /* Secondary color */
+  border-radius: 10px;
+  max-width: 400px;
+  margin: 2rem auto;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
 }
 
 form {
@@ -212,46 +193,77 @@ form {
   flex-direction: column;
 }
 
-h2 {
+.login-text {
+  color: #ffffff;
   text-align: center;
-  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
 }
 
 input {
   margin-bottom: 1rem;
   padding: 0.8rem;
-  border: 1px solid #ddd;
+  border: 1px solid #62d095; /* Accent color */
   border-radius: 8px;
   font-size: 1rem;
+  background-color: #ffffff;
+  color: #0a0a11;
 }
 
-button {
-  background-color: #007bff;
-  color: white;
+input:hover{
+  background-color: #bff5da;
+
+}
+
+input::placeholder {
+  color: #708090; /* Accent color */
+}
+
+#login_btn{
+  background-color: #09a4ec; /* Primary color */
+  color: #ffffff;
+  border: none;
   padding: 0.8rem;
   font-size: 1rem;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+#pls_btn {
+  background-color: #0b6c99 ; /* Primary color */
+  color: #0b6c68;
   border: none;
+  padding: 0.8rem;
+  font-size: 1rem;
   border-radius: 50px;
   cursor: pointer;
   transition: background-color 0.3s, transform 0.2s;
 }
 
 
-#login_btn:hover {
-  background-color:  #218838;
-  transform: scale(1.05);
+#login_btn:hover,
+#pls_btn:hover {
+  background-color: #62d095; /* Accent color */
+  transform: scale(1); /* Removed the enlarging effect */
 }
 
-.googleDeBunkers{
+.google-button {
   display: block;
   margin: 0 auto 1rem auto;
   width: 40px;
   cursor: pointer;
 }
 
-.error{
+.error-message {
   text-align: center;
   margin-top: 1rem;
+  color: #ff4d4d; /* Red for error messages */
 }
 
+.success-message {
+  text-align: center;
+  margin-top: 1rem;
+  color: #62d095; /* Accent color for success */
+}
 </style>
