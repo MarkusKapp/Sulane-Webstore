@@ -27,12 +27,13 @@
     width: 170px !important;
     height: 70px !important;
     font-size: 28px !important;
-    border-radius: 0px 42px 0px 42px !important;
+
   }
 }
   .SirviTeenuseid-button button {
     caret-color: transparent;
-    border-radius: 0px 42px 0px 42px;
+    border-radius: 0px 37px 0px 37px;
+    margin: 5px;
     background-color: #095E86;
     color: white;
     border: none;

@@ -15,9 +15,13 @@ export default {
     this.checkScreen();
   },
   methods: {
-    toggleMobileNav() {
-      this.mobileNav = !this.mobileNav;
-    },
+  toggleMobileNav() {
+    this.mobileNav = !this.mobileNav;
+  },
+  closeMobileNav() {
+    this.mobileNav = false;
+  },
+
 
     checkScreen() {
       this.windowWidth = window.innerWidth;
@@ -99,13 +103,14 @@ onUnmounted(() => {
       </div>
       <nav v-show="mobile" class="mobile-nav" role="navigation">
         <div id="menuToggle">
-          <input type="checkbox" id="menuCheckbox" />
+          <input type="checkbox" id="menuCheckbox" :checked="mobileNav" @change="toggleMobileNav" />
+
           <span></span>
           <span></span>
           <span></span>
 
           <div id="menu" class="menu-container">
-            <router-link :to="{ name: 'ostukorv' }">
+            <router-link :to="{ name: 'ostukorv' }" @click="closeMobileNav">
               <div class="cart-container">
                 <div v-if="cartItemCount > 0" class="cart-badge">{{ cartItemCount }}</div>
                 <img class="cart" src="../assets/cart-large-minimalistic 1.svg" />
@@ -115,13 +120,13 @@ onUnmounted(() => {
             <div class="pulkparent">
               <div class="pikkpulk"></div>
             </div>
-            <router-link :to="{ name: 'login' }">
+            <router-link :to="{ name: 'login' }" @click="closeMobileNav">
               <img class="user" src="../assets/user 1.svg" />
             </router-link>
             <div class="pulkparent">
               <div class="pikkpulk"></div>
             </div>
-            <router-link :to="{ name: 'abi' }">
+            <router-link :to="{ name: 'abi' }" @click="closeMobileNav">
               <img class="help" src="../assets/help circle.svg" />
             </router-link>
           </div>
