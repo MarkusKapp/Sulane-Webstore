@@ -61,7 +61,7 @@ function moveLoginButton() {
 }
 
 //very important muutujad
-const StellaKoduIP = "182.131.48.27";
+const StellaKoduIP = "81.90.113.72"; 
 // Define ref for the login button
 const lgnbtn = ref(null);
 let movementInterval;
