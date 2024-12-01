@@ -33,7 +33,8 @@
 
   .Broneeri-button button {
     caret-color: transparent;
-    border-radius: 42px 0px 42px 0px;
+    border-radius: 37px 0px 37px 0px;
+    margin: 5px;
     background-color: #1C5E3B;
     color: white;
     border: none;
