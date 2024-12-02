@@ -37,8 +37,8 @@ const saveAddress = () => {
   <!-- Button to open the popup -->
   <button @click="openPopup" class="Broneeri-button">Broneeri</button>
 
-   <!-- Popup Overlay -->
-   <div v-if="isPopupVisible" class="popup-overlay">
+  <!-- Popup Overlay -->
+  <div v-if="isPopupVisible" class="popup-overlay">
     <!-- Popup Box -->
     <div class="popup-box">
       <h2>Sisesta aadress</h2>
@@ -46,79 +46,43 @@ const saveAddress = () => {
       <!-- Input fields for each address part -->
       <div class="input-group">
         <label for="county">Maakond</label>
-        <input
-          id="county"
-          type="text"
-          v-model="address.county"
-          placeholder="Sisesta maakond"
-        />
+        <input id="county" type="text" v-model="address.county" placeholder="Sisesta maakond" />
       </div>
       <div class="input-group">
         <label for="city">Linn</label>
-        <input
-          id="city"
-          type="text"
-          v-model="address.city"
-          placeholder="Sisesta linn"
-        />
+        <input id="city" type="text" v-model="address.city" placeholder="Sisesta linn" />
       </div>
       <div class="input-group">
         <label for="postcode">Postiindeks</label>
-        <input
-          id="postcode"
-          type="text"
-          v-model="address.postcode"
-          placeholder="Sisesta postiindeks"
-        />
+        <input id="postcode" type="text" v-model="address.postcode" placeholder="Sisesta postiindeks" />
       </div>
       <div class="input-group">
         <label for="street">Tänav</label>
-        <input
-          id="street"
-          type="text"
-          v-model="address.street"
-          placeholder="Sisesta tänav"
-        />
+        <input id="street" type="text" v-model="address.street" placeholder="Sisesta tänav" />
       </div>
       <div class="input-group">
         <label for="buildingNumber">Maja number</label>
-        <input
-          id="buildingNumber"
-          type="text"
-          v-model="address.buildingNumber"
-          placeholder="Sisesta maja number"
-        />
+        <input id="buildingNumber" type="text" v-model="address.buildingNumber" placeholder="Sisesta maja number" />
       </div>
       <div class="input-group">
         <label for="phoneNumber">Telefoninumber</label>
-        <input
-          id="phoneNumber"
-          type="text"
-          v-model="address.phoneNumber"
-          placeholder="Sisesta telefoninumber"
-        />
+        <input id="phoneNumber" type="text" v-model="address.phoneNumber" placeholder="Sisesta telefoninumber" />
       </div>
       <div class="input-group">
-        <label  for="additionalInfo">Lisa informatsioon</label>
-        <input
-          id="additionalInfo"
-          v-model="address.additionalInfo"
-          placeholder="Lisa täpsemaid juhiseid või informatsiooni"
-          rows="3"
-        ></input>
+        <label for="additionalInfo">Lisa informatsioon</label>
+        <input id="additionalInfo" v-model="address.additionalInfo"
+          placeholder="Lisa täpsemaid juhiseid või informatsiooni" rows="3"></input>
       </div>
 
       <div class="popup-actions">
         <button @click="closePopup" class="close-btn">Sulge</button>
-        <router-link :to="{ name: 'BronKinnitus' }"@click="saveAddress" class="save-btn">Broneeri</router-link>
+        <router-link :to="{ name: 'BronKinnitus' }" @click="saveAddress" class="save-btn">Broneeri</router-link>
       </div>
     </div>
   </div>
 </template>
 
 <style scoped>
-
-
 @media screen and (max-width: 850px) {
   .Broneeri-button {
     width: 170px !important;
@@ -126,6 +90,7 @@ const saveAddress = () => {
     font-size: 28px !important;
   }
 }
+
 .Broneeri-button {
   caret-color: transparent;
   border-radius: 37px 0px 37px 0px;
@@ -147,7 +112,8 @@ const saveAddress = () => {
   background-color: #218838;
   transition: 0.4s;
 }
-  /* Popup overlay to dim the background */
+
+/* Popup overlay to dim the background */
 .popup-overlay {
   position: fixed;
   top: 0;
@@ -180,7 +146,7 @@ const saveAddress = () => {
 }
 
 .input-group {
-  
+
   width: 95%;
   margin-bottom: 15px;
   text-align: left;
@@ -193,13 +159,13 @@ const saveAddress = () => {
 
   color: #333;
   font-size: 16px;
-    font-weight: 400;
-    color: #FFF;
-    font-family: "Maven Pro";
+  font-weight: 400;
+  color: #FFF;
+  font-family: "Maven Pro";
 }
 
 .input-group input {
-  
+  border-color: rgb(62, 68, 70) !important;
   width: 100%;
   padding: 10px;
   border: 1px solid #ccc;
@@ -262,4 +228,3 @@ const saveAddress = () => {
   background: #007bbd;
 }
 </style>
-  
