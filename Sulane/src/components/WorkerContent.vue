@@ -32,7 +32,6 @@ h2 {
     padding-right: 2rem;
     text-align: justify;
     text-justify: inter-word;
-    position: relative;
 }
 
 p {
@@ -45,36 +44,15 @@ p {
     padding-right: 2rem;
     text-align: justify;
     text-justify: inter-word;
-    position: relative;
 }
 
-.parent:after, .parent::before {
-    content: "";
-    position: absolute;
-    top: 1rem;
-    height: 90%;
-    width: 4px;
-    background-color: #62D095;
-    border-radius: 7px;
-}
 
-.parent::before {
-    left: 0;
-}
-
-.parent::after {
-    right: 0;
-}
 
 .parent .title2 {
     font-size: 2rem;
 }
 
 @media (max-width: 1000px) {
-    .parent::after, .parent::before {
-        width: 0;
-    }
-
     .parent {
         border-bottom: 4px solid #62D095;
         border-top: 4px solid #62D095;

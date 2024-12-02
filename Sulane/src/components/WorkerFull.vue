@@ -62,6 +62,7 @@ export default {
     justify-content: space-evenly;
 }
 
+
 @media (max-width: 1000px) {
     .grandparent {
         padding-top: 2rem;
