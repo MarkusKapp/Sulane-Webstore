@@ -99,7 +99,7 @@ const saveAddress = () => {
         />
       </div>
       <div class="input-group">
-        <label for="additionalInfo">Lisa informatsioon</label>
+        <label  for="additionalInfo">Lisa informatsioon</label>
         <input
           id="additionalInfo"
           v-model="address.additionalInfo"
@@ -118,6 +118,7 @@ const saveAddress = () => {
 
 <style scoped>
 
+
 @media screen and (max-width: 850px) {
   .Broneeri-button {
     width: 170px !important;
@@ -125,7 +126,6 @@ const saveAddress = () => {
     font-size: 28px !important;
   }
 }
-
 .Broneeri-button {
   caret-color: transparent;
   border-radius: 37px 0px 37px 0px;
@@ -141,7 +141,6 @@ const saveAddress = () => {
   font-size: 32px;
   cursor: pointer;
   text-decoration: none;
-  font-family: "Maven Pro" sans-serif;
 }
 
 .Broneeri-button:hover {
@@ -164,6 +163,7 @@ const saveAddress = () => {
 
 /* Popup box styles */
 .popup-box {
+  font-size: 1.5rem;
   background-color: rgb(3, 19, 29);
   border-radius: 8px;
   padding: 20px;
@@ -174,12 +174,13 @@ const saveAddress = () => {
 }
 
 .popup-box h2 {
+  color: #62D095;
   margin-bottom: 15px;
-  font-size: 20px;
-  color: #ffffff;
+  font-size: 24px;
 }
 
 .input-group {
+  
   width: 95%;
   margin-bottom: 15px;
   text-align: left;
@@ -214,29 +215,37 @@ const saveAddress = () => {
 
 .save-btn,
 .close-btn {
+  caret-color: transparent;
   padding: 10px 15px;
-  font-size: 16px;
   border: none;
-  border-radius: 4px;
+  border-radius: 10px;
   cursor: pointer;
+  font-size: 20px;
+  font-weight: 400;
+  color: #FFF;
+  font-family: Arial;
 }
 
 .save-btn {
-  background: #09a4ec;
-  color: #fff;
+  cursor: pointer;
+  text-decoration: none;
+  background: #1C5E3B;
 }
 
 .save-btn:hover {
-  background: #007bbd;
+  background-color: #218838;
+  transition: 0.4s;
 }
 
 .close-btn {
-  background: #ccc;
-  color: #333;
+  background: #095E86;
+  color: #ffffff;
+  font-family: Arial;
 }
 
 .close-btn:hover {
-  background: #aaa;
+  background-color: #1a86b8;
+  transition: 0.4s;
 }
 
 .open-popup-btn {
