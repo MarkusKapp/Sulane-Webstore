@@ -4,6 +4,10 @@ import Modal from '@/components/Modal.vue';
 import dropdown from '@/components/dropdown.vue';
 import AddToCart from '@/components/AddToCart.vue';
 import { useCart } from '@/components/useCart';
+import Workerinfo from '@/components/Workerinfo.vue';
+import WorkerContent from '@/components/WorkerContent.vue';
+import WorkerExtras from '@/components/WorkerExtras.vue';
+import WorkerFull from '@/components/WorkerFull.vue';
 
 export default {
     name: 'teenused',
@@ -12,6 +16,10 @@ export default {
         GreenButton,
         dropdown,
         AddToCart, // Make sure you add this component here
+        Workerinfo,
+        WorkerContent,
+        WorkerExtras,
+        WorkerFull
     },
     data() {
         return {
@@ -21,14 +29,14 @@ export default {
                 { id: 1, name: "Maja koristus", price: 10 },
                 { id: 2, name: "Aknapesu", price: 15 },
                 { id: 3, name: "Beni koristus", price: 20 },
-                
+
             ],
             object: {
                 name: 'Vali teenus',
             },
             showPopup: false,
 
-    
+
         };
     },
     methods: {
@@ -98,8 +106,7 @@ export default {
                         <template #body>
                             <div class="valikud">
                                 <h2 class="title2">Vali teenus:</h2>
-                                <dropdown :options="products" :selected="object"
-                                    >
+                                <dropdown :options="products" :selected="object">
                                 </dropdown>
                                 <div>
                                     <h2 v-show="showPopup" v-on:updateOption="methodToRunOnSelect"> asdadasdasdasda</h2>
@@ -170,9 +177,25 @@ export default {
             </div>
         </div>
     </div>
+    <div>
+        <WorkerFull
+  :worker_name="'Bigboy Sulane'"
+  :worker_picture="'../assets/stellongero.jpeg'"
+  :worker_title="'✨ Puhtus ja kord Sinu kodus – Sulase hoolitseva käe all! ✨'"
+  :worker_description="'Unista kodust, mis särab nagu uus, ja lase Sulane need unistused teoks teha! ...'"
+  :rating="'4'"
+  :tags="'Märksõnad: kodukoristus, professionaalne koristusteenus, ...'"
+/>
+    </div>
 </template>
 
 <style scoped>
+.lolmao {
+    display: flex;
+    background-color: #041824;
+    border-radius: 7px;
+}
+
 .grandparent {
     padding-top: 4rem;
     padding-left: 4rem;
@@ -230,7 +253,8 @@ export default {
     position: relative;
 }
 
-.content::after, .content::before {
+.content::after,
+.content::before {
     content: "";
     position: absolute;
     top: 1rem;
@@ -253,7 +277,9 @@ export default {
 }
 
 @media (max-width: 1000px) {
-    .content::after, .content::before {
+
+    .content::after,
+    .content::before {
         width: 0;
     }
 
@@ -313,6 +339,7 @@ p {
         padding-left: 1rem;
         padding-right: 1rem;
     }
+
     .extras .stars {
         justify-content: center;
     }
@@ -362,6 +389,7 @@ p {
 .info p {
     max-width: 15rem;
 }
+
 .reviews {
     padding: 1rem;
 }
@@ -390,6 +418,7 @@ p {
     background-color: #62D095;
     border-radius: 7px;
 }
+
 .calendar::before {
     left: 0;
 }
@@ -399,7 +428,9 @@ p {
 }
 
 @media (max-width: 1000px) {
-    .calendar::after, .calendar::before {
+
+    .calendar::after,
+    .calendar::before {
         width: 0;
     }
 
@@ -466,27 +497,30 @@ p {
         height: 4px;
         width: 100%;
     }
+
     .pulkparent {
         padding-top: 0rem;
         padding-bottom: 0rem;
         padding-left: 1rem;
         padding-right: 1rem;
     }
+
     .extras {
         width: 80%;
         padding-left: 1rem;
         padding-right: 1rem;
     }
+
     .parent {
         flex-direction: column;
         align-items: center;
         justify-content: space-between;
     }
+
     .worker-info {
         border-bottom: #62D095;
         height: 4px;
-        
+
     }
 }
-
 </style>
