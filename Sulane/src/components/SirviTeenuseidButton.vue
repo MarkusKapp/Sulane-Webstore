@@ -27,7 +27,6 @@
     width: 170px !important;
     height: 70px !important;
     font-size: 28px !important;
-
   }
 }
   .SirviTeenuseid-button button {
