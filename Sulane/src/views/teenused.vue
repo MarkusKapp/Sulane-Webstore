@@ -8,7 +8,8 @@ import Workerinfo from '@/components/Workerinfo.vue';
 import WorkerContent from '@/components/WorkerContent.vue';
 import WorkerExtras from '@/components/WorkerExtras.vue';
 import WorkerFull from '@/components/WorkerFull.vue';
-
+import { ref, onMounted } from 'vue';
+import { getFirestore, collection, getDocs } from "firebase/firestore";
 
 export default {
     name: 'teenused',
@@ -16,7 +17,7 @@ export default {
         Modal,
         GreenButton,
         dropdown,
-        AddToCart, // Make sure you add this component here
+        AddToCart,
         Workerinfo,
         WorkerContent,
         WorkerExtras,
@@ -29,49 +30,48 @@ export default {
                 { id: 1, name: "Maja koristus", price: 10 },
                 { id: 2, name: "Aknapesu", price: 15 },
                 { id: 3, name: "Beni koristus", price: 20 },
-
             ],
             object: {
                 name: 'Vali teenus',
             },
             showPopup: false,
-
-
         };
     },
-    methods: {
-        methodToRunOnSelect(product) {
-            this.object = product;
-        },
-        showModal() {
-            console.log("Button clicked, showModal called")
-            this.isModalVisible = true;
-        },
-        closeModal() {
-            this.isModalVisible = false;
-        },
-        handleOptionUpdate(product) {
-            this.selectedObject = product;
-        },
-    },
     setup() {
+        const cleaningProviders = ref([]);
+        const db = getFirestore();
         const { cart, removeFromCart, getTotal } = useCart();
-        return { cart, removeFromCart, getTotal };
+
+        // Fetch data from Firestore in onMounted lifecycle hook
+        onMounted(async () => {
+            try {
+                const querySnapshot = await getDocs(collection(db, "cleaningProviders"));
+                cleaningProviders.value = querySnapshot.docs.map(doc => ({
+                    id: doc.id,
+                    ...doc.data(),
+                }));
+            } catch (error) {
+                console.error("Error fetching cleaning providers:", error);
+            }
+        });
+
+        // Return variables for use in the template
+        return { cleaningProviders, cart, removeFromCart, getTotal };
     },
 };
 </script>
 
 <template>
-    <div class="wrapper"></div>
-    <div>
+    <div v-for="provider in cleaningProviders">
         <WorkerFull
-  :worker_name="'Bigboy Sulane'"
-  :worker_picture="'Sulane\src\assets\MARKUS.jpg'"
-  :worker_title="'✨ Puhtus ja kord Sinu kodus – Sulase hoolitseva käe all! ✨'"
-  :worker_description="'Unista kodust, mis särab nagu uus, ja lase Sulane need unistused teoks teha! Professionaalne ja usaldusväärne kodukoristus tagab, et iga nurk saab hoolikalt puhtaks. Säästa aega ja naudi muretut meelerahu – Sulane toob Sinu koju värskuse ja korra, mida oled oodanud.'"
-  :rating="'4'"
-  :tags="'Märksõnad: kodukoristus, professionaalne koristusteenus, sügavpuhastus, iganädalane koristus, särav kodu, vaba aeg, hoolduskoristus, kodu puhtus, koristusabi, kvaliteetne teenus'"
-/>
+            :key="provider.id"
+            :worker_name="provider.providerName"
+            :worker_picture="'Sulane/src/assets/MARKUS.jpg'"
+            :worker_title="provider.providerTitle"
+            :worker_description="provider.providerIntroduction"
+            :rating="provider.reviewScore"
+            :tags="provider.providerTags"
+        />
     </div>
 </template>
 

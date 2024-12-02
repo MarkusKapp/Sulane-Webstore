@@ -68,7 +68,9 @@
   .modal {
     background: #041824;
     box-shadow: 2px 2px 20px 1px;
+    max-height: 40rem;
     overflow-x: auto;
+    overflow-y: scroll;
     display: flex;
     flex-direction: column;
   }

@@ -25,9 +25,23 @@ export default {
         return {
             showPopup: false,
             isModalVisible: false,
+            products: [
+                { id: 1, name: "Maja koristus", price: 10 },
+                { id: 2, name: "Aknapesu", price: 15 },
+                { id: 3, name: "Beni koristus", price: 20 },
+            ],
+            object: {
+                name: 'Vali teenus',
+            },
         }
     },
     methods: {
+        methodToRunOnSelect(product) {
+            this.object = product;
+        },
+        handleOptionUpdate(product) {
+            this.selectedObject = product;
+        },
         showModal() {
             console.log("Button clicked, showModal called")
             this.isModalVisible = true;
@@ -49,66 +63,66 @@ export default {
             Broneeri
         </button>
 
-        <div class="popup">
-            <Modal v-show="isModalVisible" @close="closeModal">
-                <template #header>
-                    <h2 class="title2">Broneeri</h2>
-                </template>
 
-                <template #body>
-                    <div class="valikud">
-                        <h2 class="title2">Vali teenus:</h2>
-                        <dropdown :options="products" :selected="object">
-                        </dropdown>
-                        <div>
-                            <h2 v-show="showPopup" v-on:updateOption="methodToRunOnSelect"> asdadasdasdasda</h2>
+        <Modal v-show="isModalVisible" @close="closeModal">
+            <template #header>
+                <h2 class="title2">Broneeri</h2>
+            </template>
+
+            <template #body>
+                <div class="valikud">
+                    <h2 class="title2">Vali teenus:</h2>
+                    <dropdown :options="products" :selected="object">
+                    </dropdown>
+                    <div>
+                        <h2 v-show="showPopup" v-on:updateOption="methodToRunOnSelect"> asdadasdasdasda</h2>
+                    </div>
+                </div>
+
+                <div class="calendar">
+                    <h2 class="title2">Siia tuleb ilus kalender! W.I.P</h2>
+                </div>
+
+                <div class="reviews">
+                    <div class="actual-reviews">
+                        <div class="gentleman1">
+                            <img src="../assets/stellongero.jpeg" alt="Semu">
+                            <div class="info">
+                                <p>Koristab väga hästi!</p>
+                                <stars :rating="'5'" />
+                            </div>
                         </div>
                     </div>
 
-                    <div class="calendar">
-                        <h2 class="title2">Siia tuleb ilus kalender! W.I.P</h2>
+                    <div class="actual-reviews">
+                        <div class="gentleman1">
+                            <img src="../assets/MARKUS.jpg" alt="Semu">
+                            <div class="info">
+                                <p>wtf mina ju</p>
+                                <stars :rating="'5'" />
+                            </div>
+                        </div>
                     </div>
 
-                    <div class="reviews">
-                        <div class="actual-reviews">
-                            <div class="gentleman1">
-                                <img src="../assets/stellongero.jpeg" alt="Semu">
-                                <div class="info">
-                                    <p>Koristab väga hästi!</p>
-                                    <stars :rating="'5'" />
-                                </div>
+                    <div class="actual-reviews">
+                        <div class="gentleman1">
+                            <img src="../assets/KERT.jpg" alt="Semu">
+                            <div class="info">
+                                <p>very cool very niice</p>
+                                <stars :rating="'5'" />
                             </div>
                         </div>
-
-                        <div class="actual-reviews">
-                            <div class="gentleman1">
-                                <img src="../assets/MARKUS.jpg" alt="Semu">
-                                <div class="info">
-                                    <p>wtf mina ju</p>
-                                    <stars :rating="'5'" />
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="actual-reviews">
-                            <div class="gentleman1">
-                                <img src="../assets/KERT.jpg" alt="Semu">
-                                <div class="info">
-                                    <p>very cool very niice</p>
-                                    <stars :rating="'5'" />
-                                </div>
-                            </div>
-                        </div>
-                        <GreenButton label="Broneeri" to="/ostukorv" />
                     </div>
-                </template>
+                    <GreenButton label="Broneeri" to="/ostukorv" />
+                </div>
+            </template>
 
-                <template #footer>
-                    <p>Lisainfo! lisainfo? lisainfo. blablabla, lisainfo!</p>
-                </template>
-            </Modal>
-        </div>
+            <template #footer>
+                <p>Lisainfo! lisainfo? lisainfo. blablabla, lisainfo!</p>
+            </template>
+        </Modal>
     </div>
+
 </template>
 <style scoped>
 .parent {
@@ -149,6 +163,7 @@ p {
     background-color: #218838;
     transition: 0.4s;
 }
+
 .star {
     display: flex;
     justify-content: space-around;
@@ -250,10 +265,6 @@ p {
 
 .info p {
     max-width: 15rem;
-}
-
-@media (max-width: 1000x) {
-    
 }
 
 </style>
