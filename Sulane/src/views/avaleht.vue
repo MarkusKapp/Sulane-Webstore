@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import BlueButton from '@/components/BlueButton.vue';
 import GreenButton from '@/components/GreenButton.vue';
-import WorkerProfile from '@/components/WorkerProfile.vue';
 
 </script>
 
@@ -24,8 +23,6 @@ import WorkerProfile from '@/components/WorkerProfile.vue';
                 <div class="paku-nupp"><BlueButton label="Tutvu teenustega" to="/teenused" /></div>
             </div>
         </div>
-        <WorkerProfile :worker_name="Sulane McWorker" :content_title="Pealkiri" :content_text="lkadlkadlkjdflkjsdflkj" :rating="5" :tags="märksõnad fdasdas,
-         adasdasdasd, asdadasdasda">a</WorkerProfile>
     </div>
 </template>
 

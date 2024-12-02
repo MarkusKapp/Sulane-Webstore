@@ -10,14 +10,6 @@ export default {
             type: String,
             required: true,
         },
-        rating: {
-            type: String,
-            required: true,
-        },
-        tags: {
-            type: String,
-            required: true,
-        },
     },
 };
 </script>

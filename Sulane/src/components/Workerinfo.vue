@@ -33,6 +33,7 @@
     padding-top: 1rem;
     padding-bottom: 1rem;
     text-align: center;
+    min-width: 15rem;
 }
 .kena_pilt img {
     width: 12rem;
