@@ -33,7 +33,17 @@ const mailOptions = {
     to: 'acidayy@gmail.com',
     subject: 'Order Confirmation',
     text: 'This is a test email from Nodemailer!',
-    html: '<h1>Order Confirmation</h1><p>This is a test email.</p>', // Optional HTML content
+    html: `
+      <h1>Booking Confirmation</h1>
+      <p>Dear ${customerName},</p>
+      <p>Thank you for your booking!</p>
+      <p>Here are your booking details:</p>
+      <p>${bookingDetails}</p>
+      <p>To complete your payment, click the link below:</p>
+      <a href="http://localhost:5174/maksekinnitus" target="_blank">Complete Your Payment</a>
+      <p>Thank you for choosing our service!</p>
+      <p>Best regards,<br>Sulane</p>
+    `,
 };
 
 // Send the email
