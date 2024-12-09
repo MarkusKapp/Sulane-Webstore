@@ -20,15 +20,47 @@ export default {
             type: String,
             required: true,
         },
+        serviceID: {
+            type: Array,
+            required: true,
+        },
+        servicePrice: {
+            type: Array,
+            required: true,
+        },
+        serviceSubtype: {
+            type: Array,
+            required: true,
+        },
+        worker_name: {
+            type: String,
+            required: true,
+        },
+        reviewA: {
+            type: Array,
+            required: true,
+        },
+        reviewB: {
+            type: Array,
+            required: true,
+        },
+        reviewC: {
+            type: Array,
+            required: true,
+        },
+        lisainfo: {
+            type: String,
+            required: true,
+        }
     },
     data() {
         return {
             showPopup: false,
             isModalVisible: false,
             products: [
-                { id: 1, name: "Maja koristus", price: 10 },
-                { id: 2, name: "Aknapesu", price: 15 },
-                { id: 3, name: "Beni koristus", price: 20 },
+                { id: this.serviceID[0], name: this.serviceSubtype[0], price: this.servicePrice[0], title: this.worker_name, rating: this.rating },
+                { id: this.serviceID[1], name: this.serviceSubtype[1], price: this.servicePrice[1], title: this.worker_name, rating: this.rating },
+                { id: this.serviceID[2], name: this.serviceSubtype[2], price: this.servicePrice[2], title: this.worker_name, rating: this.rating },
             ],
             object: {
                 name: 'Vali teenus',
@@ -88,8 +120,8 @@ export default {
                         <div class="gentleman1">
                             <img src="../assets/stellongero.jpeg" alt="Semu">
                             <div class="info">
-                                <p>Koristab väga hästi!</p>
-                                <stars :rating="'5'" />
+                                <p>{{ reviewA[0] }}</p>
+                                <stars :rating="reviewA[1]" />
                             </div>
                         </div>
                     </div>
@@ -98,8 +130,8 @@ export default {
                         <div class="gentleman1">
                             <img src="../assets/MARKUS.jpg" alt="Semu">
                             <div class="info">
-                                <p>wtf mina ju</p>
-                                <stars :rating="'5'" />
+                                <p>{{reviewB[0]}}</p>
+                                <stars :rating="reviewB[1]" />
                             </div>
                         </div>
                     </div>
@@ -108,8 +140,8 @@ export default {
                         <div class="gentleman1">
                             <img src="../assets/KERT.jpg" alt="Semu">
                             <div class="info">
-                                <p>very cool very niice</p>
-                                <stars :rating="'5'" />
+                                <p>{{ reviewC[0] }}</p>
+                                <stars :rating="reviewC[1]" />
                             </div>
                         </div>
                     </div>
@@ -118,7 +150,7 @@ export default {
             </template>
 
             <template #footer>
-                <p>Lisainfo! lisainfo? lisainfo. blablabla, lisainfo!</p>
+                <p>{{lisainfo}}</p>
             </template>
         </Modal>
     </div>

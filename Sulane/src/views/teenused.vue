@@ -26,11 +26,6 @@ export default {
     data() {
         return {
             isModalVisible: false,
-            products: [
-                { id: 1, name: "Maja koristus", price: 10 },
-                { id: 2, name: "Aknapesu", price: 15 },
-                { id: 3, name: "Beni koristus", price: 20 },
-            ],
             object: {
                 name: 'Vali teenus',
             },
@@ -71,6 +66,13 @@ export default {
             :worker_description="provider.providerIntroduction"
             :rating="provider.reviewScore"
             :tags="provider.providerTags"
+            :serviceID="provider.serviceID"
+            :servicePrice="provider.servicePrice"
+            :serviceSubtype="provider.serviceSubtype"
+            :reviewA="provider.reviewA"
+            :reviewB="provider.reviewB"
+            :reviewC="provider.reviewC"
+            :lisainfo="provider.lisainfo"
         />
     </div>
 </template>

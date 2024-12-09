@@ -32,8 +32,8 @@ export default {
       <div class="Teenus">
         <div class="title2">{{ item.name }}
           <div class="inimene">
-            <h2 class="rate">✩ 4.95</h2>
-          <h2 class="rate2">Isa Jordan</h2>
+            <h2 class="rate">✩{{ item.rating }}</h2>
+          <h2 class="rate2">{{ item.title }}</h2>
         </div>
         </div>
       
