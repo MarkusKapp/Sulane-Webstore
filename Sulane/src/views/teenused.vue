@@ -61,7 +61,7 @@ export default {
         <WorkerFull
             :key="provider.id"
             :worker_name="provider.providerName"
-            :worker_picture="'Sulane/src/assets/MARKUS.jpg'"
+            :worker_picture="provider.providerIMG"
             :worker_title="provider.providerTitle"
             :worker_description="provider.providerIntroduction"
             :rating="provider.reviewScore"
