@@ -16,7 +16,7 @@ const { cart, getTotal, removeFromCart } = useCart();
         <h2 class="Broneeringu-Aeg">Broneeringu aeg</h2>
         <h2 class="asd">Broneeringu aeg</h2>
         <h2 class="Ostukorv">Hind</h2>
-        
+
       </div>
 
 
@@ -38,7 +38,7 @@ const { cart, getTotal, removeFromCart } = useCart();
       </div>
       <div class="Navigatsioon">
         <div class="Broneeri-nupp">
-          <BroneeriButton label="Broneeri" to="/" />
+          <BroneeriButton />
         </div>
         <div class="SirviTeenuseid-nupp">
           <SirviTeenuseidButton label="Teenused" to="/teenused" />
@@ -53,28 +53,31 @@ const { cart, getTotal, removeFromCart } = useCart();
 .asd {
   opacity: 0;
 }
+
 @media (max-width: 850px) {
-  .Pealkirjad
-   {
+  .Pealkirjad {
     padding: 0px 35px 0px 55px !important;
   }
 }
+
 @media (max-width: 850px) {
-  .Broneeringu-Aeg
-   {
+  .Broneeringu-Aeg {
     display: none !important;
   }
 }
+
 @media (max-width: 850px) {
   .Ostukorvfr {
     min-width: 23rem;
   }
 }
+
 @media (max-width: 850px) {
   .Total {
     padding-right: 30px !important;
   }
 }
+
 ul {
   padding-inline-start: 0px;
 }

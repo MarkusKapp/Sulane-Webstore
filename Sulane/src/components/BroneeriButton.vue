@@ -1,10 +1,18 @@
+
 <script setup>
+import { getAuth, onAuthStateChanged } from "firebase/auth";
 import { ref } from 'vue';
+import { useRouter } from 'vue-router'; // Import router for navigation
+import { getFirestore, doc, setDoc } from 'firebase/firestore'; // Import Firestore methods
 
-// State for popup visibility
+// Initialize router and Firestore
+const router = useRouter();
+const db = getFirestore();
+const auth = getAuth();
+
+// State for popup visibility and address
 const isPopupVisible = ref(false);
-
-// State for different address fields
+const isLoggedIn = ref(false);
 const address = ref({
   county: '',
   postcode: '',
@@ -14,22 +22,95 @@ const address = ref({
   phoneNumber: '',
   additionalInfo: '',
 });
+// Check authentication state on component mount
+onAuthStateChanged(auth, (user) => {
+  isLoggedIn.value = !!user;
+});
 
-// Method to open the popup
+// Combined method to send email and save address
+const sendEmailAndSaveAddress = async () => {
+  // Validate address fields
+  if (!validateAddressFields()) {
+    alert('Palun täida kõik aadressi read.');
+    return;
+  }
+
+  // You might want to get the currently logged-in user
+  const auth = getAuth();
+  const user = auth.currentUser;
+
+  if (!user) {
+    alert('Palun logi sisse enne broneerimist.');
+    return;
+  }
+
+  try {
+    // Step 1: Save address to Firestore
+    await saveAddressToFirestore(user.uid);
+
+    // Step 2: Send email
+    const response = await fetch('http://localhost:5000/send-email', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${await user.getIdToken()}`
+      },
+
+    });
+
+    if (response.ok) {
+      const data = await response.json();
+      alert('Email sent successfully!');
+      console.log('Response:', data);
+      closePopup(); 
+      
+      // Navigate to confirmation page
+      router.push({ name: 'BronKinnitus' });
+    } else {
+      const errorData = await response.json();
+      alert(`Failed to send email: ${errorData.message}`);
+    }
+  } catch (error) {
+    console.error('Error processing booking:', error);
+    alert('An error occurred while processing your booking.');
+  }
+};
+
+// Method to save address to Firestore
+const saveAddressToFirestore = async (userId) => {
+  try {
+    // Create a document in a 'bookings' collection with the user's ID
+    const bookingRef = doc(db, 'bookings', userId);
+    await setDoc(bookingRef, {
+      ...address.value,
+      createdAt: new Date(), // Optional: add timestamp
+      userId: userId
+    });
+    console.log('Address saved successfully');
+  } catch (error) {
+    console.error('Error saving address:', error);
+    throw error; // Re-throw to be caught by parent try-catch
+  }
+};
+
+// Existing validation and popup methods remain the same
+const validateAddressFields = () => {
+  const requiredFields = ['county', 'city', 'postcode', 'street', 'buildingNumber', 'phoneNumber'];
+  return requiredFields.every(field => address.value[field].trim() !== '');
+};
+
 const openPopup = () => {
+  if (!isLoggedIn.value) {
+    alert('Palun logi sisse enne broneerimist.');
+    // Redirect to login page if not logged in
+    router.push({ name: 'login' });
+    return;
+  }
   isPopupVisible.value = true;
 };
 
-// Method to close the popup
 const closePopup = () => {
   isPopupVisible.value = false;
-};
-
-// Method to handle address save
-const saveAddress = () => {
-  console.log('Address saved:', address.value);
-  // You can process or send the address to a server here
-  closePopup();
 };
 </script>
 
@@ -76,7 +157,13 @@ const saveAddress = () => {
 
       <div class="popup-actions">
         <button @click="closePopup" class="close-btn">Sulge</button>
-        <router-link :to="{ name: 'BronKinnitus' }" @click="saveAddress" class="save-btn">Broneeri</router-link>
+        <button 
+          @click="sendEmailAndSaveAddress" 
+          id="sendEmailButton"
+          class="Broneeri"
+        >
+          Broneeri
+        </button>
       </div>
     </div>
   </div>
@@ -179,7 +266,7 @@ const saveAddress = () => {
   justify-content: center;
 }
 
-.save-btn,
+.Broneeri,
 .close-btn {
   caret-color: transparent;
   padding: 10px 15px;
@@ -192,13 +279,13 @@ const saveAddress = () => {
   font-family: Arial;
 }
 
-.save-btn {
+.Broneeri {
   cursor: pointer;
   text-decoration: none;
   background: #1C5E3B;
 }
 
-.save-btn:hover {
+.Broneeri:hover {
   background-color: #218838;
   transition: 0.4s;
 }

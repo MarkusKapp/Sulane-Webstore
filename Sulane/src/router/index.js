@@ -5,11 +5,17 @@ import abi from '@/views/abi.vue'
 import avaleht from '@/views/avaleht.vue';
 import teenused from '@/views/teenused.vue';
 import BroneeriKinnitus from '@/views/BronKinnitatud.vue';
+import MakseKinnitus from '@/views/MakseKinnitatud.vue';
 
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
+    {
+      path: "/MakseKinnitus",
+      name: "MakseKinnitus",
+      component: MakseKinnitus
+    },
     {
       path: "/BroneeringuKinnitus",
       name: "BronKinnitus",
