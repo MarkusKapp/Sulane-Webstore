@@ -51,7 +51,7 @@ export default {
         lisainfo: {
             type: String,
             required: true,
-        }
+        },
     },
     data() {
         return {
