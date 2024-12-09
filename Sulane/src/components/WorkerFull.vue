@@ -2,6 +2,7 @@
 import Workerinfo from './Workerinfo.vue';
 import WorkerContent from './WorkerContent.vue';
 import WorkerExtras from './WorkerExtras.vue';
+import { arrayRemove } from 'firebase/firestore';
 export default {
     name: "WorkerFull",
     components: {
@@ -34,6 +35,34 @@ export default {
             type: String,
             required: true,
         },
+        serviceID: {
+            type: Array,
+            required: true,
+        },
+        servicePrice: {
+            type: Array,
+            required: true,
+        },
+        serviceSubtype: {
+            type: Array,
+            required: true,
+        },
+        reviewA: {
+            type: Array,
+            required: true,
+        },
+        reviewB: {
+            type: Array,
+            required: true,
+        },
+        reviewC: {
+            type: Array,
+            required: true,
+        },
+        lisainfo: {
+            type: String,
+            required: true,
+        }
     },
 };
 </script>
@@ -42,7 +71,8 @@ export default {
         <div class="frame">
             <Workerinfo :worker_name="worker_name" :worker_picture="worker_picture" />
             <WorkerContent :worker_title="worker_title" :worker_description="worker_description" />
-            <WorkerExtras :rating="rating" :tags="tags" />
+            <WorkerExtras :rating="rating" :tags="tags" :serviceID="serviceID"
+                :servicePrice="servicePrice" :serviceSubtype="serviceSubtype" :worker_name="worker_name" :reviewA="reviewA" :reviewB="reviewB" :reviewC="reviewC" :lisainfo="lisainfo"/>
         </div>
     </div>
 </template>
