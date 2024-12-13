@@ -6,11 +6,17 @@ import avaleht from '@/views/avaleht.vue';
 import teenused from '@/views/teenused.vue';
 import BroneeriKinnitus from '@/views/BronKinnitatud.vue';
 import MakseKinnitus from '@/views/MakseKinnitatud.vue';
+import Makstud from '@/views/Makstud.vue';
 
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
+    {
+      path: "/Makstud",
+      name: "Makstud",
+      component: Makstud
+    },
     {
       path: "/MakseKinnitus",
       name: "MakseKinnitus",
