@@ -28,8 +28,9 @@ const { cart, getTotal, removeFromCart } = useCart();
         </ul>
 
       </div>
-      <p class="Empty" v-else>Sinu ostukorv on tühi 😞 </p>
-
+      <div class="lolmao" v-else>
+      <p>Sinu ostukorv on tühi 😞 </p>
+    </div>
 
 
 
@@ -50,6 +51,12 @@ const { cart, getTotal, removeFromCart } = useCart();
 </template>
 
 <style scoped>
+.lolmao {
+  display: flex;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+}
 .asd {
   opacity: 0;
 }

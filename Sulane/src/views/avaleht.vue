@@ -81,11 +81,11 @@ h1 {
 }
 
 .toopakkujale {
-    background: rgb(7,61,32);
-background: -moz-linear-gradient(180deg, rgba(7,61,32,1) 0%, rgba(28,94,59,1) 100%);
-background: -webkit-linear-gradient(180deg, rgba(7,61,32,1) 0%, rgba(28,94,59,1) 100%);
-background: linear-gradient(180deg, rgba(7,61,32,1) 0%, rgba(28,94,59,1) 100%);
-filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#073d20",endColorstr="#1c5e3b",GradientType=1);
+    background: rgb(7, 55, 29);
+    background: -moz-linear-gradient(180deg, rgba(7, 55, 29, 1) 0%, rgba(30, 102, 64, 1) 100%);
+    background: -webkit-linear-gradient(180deg, rgba(7, 55, 29, 1) 0%, rgba(30, 102, 64, 1) 100%);
+    background: linear-gradient(180deg, rgba(7, 55, 29, 1) 0%, rgba(30, 102, 64, 1) 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#07371d", endColorstr="#1e6640", GradientType=1);
 }
 
 .toopakkujale,

@@ -16,7 +16,7 @@ async function initializeFirebaseAdmin() {
   try {
     // Construct the full path to the service account key
     const serviceAccountPath = join(__dirname, 'SulanefbAccountKey.json');
-    
+
     // Read and parse the service account key file
     const serviceAccountJson = await readFile(serviceAccountPath, 'utf8');
     const serviceAccount = JSON.parse(serviceAccountJson);
@@ -33,6 +33,13 @@ async function initializeFirebaseAdmin() {
     throw error;
   }
 }
+process.on('uncaughtException', (error) => {
+  console.error('Uncaught Exception:', error.message);
+});
+
+process.on('unhandledRejection', (reason) => {
+  console.error('Unhandled Rejection:', reason);
+});
 
 // Create and configure Express app
 const app = express();
@@ -66,26 +73,34 @@ async function startServer() {
     // Email Sending Endpoint
     app.post('/send-email', async (req, res) => {
       try {
-        // Extract idToken from request body or headers
+        // Extract idToken and address from the request body or headers
         const idToken = req.body.idToken || req.headers.authorization?.split('Bearer ')[1];
+        const { address } = req.body;
 
         if (!idToken) {
-          return res.status(401).json({ 
-            success: false, 
-            message: 'No authentication token provided' 
+          return res.status(401).json({
+            success: false,
+            message: 'No authentication token provided',
+          });
+        }
+
+        if (!address) {
+          return res.status(400).json({
+            success: false,
+            message: 'Address is required but not provided',
           });
         }
 
         // Verify the user's ID token
         const decodedToken = await admin.auth().verifyIdToken(idToken);
         const userEmail = decodedToken.email;
-        const userName = decodedToken.name || 'Customer';
+        const userName = decodedToken.name || 'klient';
 
         // Email details
         const mailOptions = {
           from: {
             name: 'Sulane.eu',
-            address: 'Sulane.sulane.eu@gmail.com'
+            address: 'Sulane.sulane.eu@gmail.com',
           },
           to: userEmail,
           subject: 'Broneeringu kinnitus',
@@ -94,6 +109,16 @@ async function startServer() {
               <h1 style="color: #1C5E3B;">Tellimus kinnitatud!</h1>
               <p>Kallis ${userName},</p>
               <p>Aitäh tellimast kasutades Sulast!</p>
+              <p><strong>Tellimuse aadress:</strong></p>
+              <ul>
+                <li>Maakond: ${address.county}</li>
+                <li>Linn: ${address.city}</li>
+                <li>Postiindeks: ${address.postcode}</li>
+                <li>Tänav: ${address.street}</li>
+                <li>Maja number: ${address.buildingNumber}</li>
+                <li>Telefon: ${address.phoneNumber}</li>
+                ${address.additionalInfo ? `<li>Lisa informatsioon: ${address.additionalInfo}</li>` : ''}
+              </ul>
               <a href="http://localhost:5173/maksekinnitus" 
                  style="display: inline-block; 
                         background-color: #1C5E3B; 
@@ -110,21 +135,21 @@ async function startServer() {
         // Send email
         const info = await transporter.sendMail(mailOptions);
         console.log('Email sent:', info.response);
-        
-        res.status(200).json({ 
-          success: true, 
+
+        res.status(200).json({
+          success: true,
           message: 'Email sent successfully',
           details: {
             messageId: info.messageId,
-            recipient: userEmail
-          }
+            recipient: userEmail,
+          },
         });
       } catch (error) {
         console.error('Email sending error:', error);
-        res.status(500).json({ 
-          success: false, 
-          message: 'Failed to send email', 
-          error: error.message 
+        res.status(500).json({
+          success: false,
+          message: 'Failed to send email',
+          error: error.message,
         });
       }
     });

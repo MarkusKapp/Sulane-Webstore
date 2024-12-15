@@ -1,28 +1,23 @@
-
-<script>
-
+<script setup>
 </script>
-
 <template>
-  <div class="Main">
-      <div class="Page">
-          <h2 class="title2">Teie makse on kinnitatud!</h2>
-          <h2 class="title2">Aitäh kasutamast meie teenust! </h2>
-          <h2 class="title2">Head päeva!</h2>
-          <h2 class="title2">❤️</h2>
-          <div class="Nupud">
-  
-      </div>
-      </div>
-  
-  </div>
-  </template>
+<div class="Main">
+    <div class="Page">
+        <h2 class="title2">Teie makse on kinnitatud!</h2>
+        <h2 class="title2">Aitäh kasutamast meie teenust! </h2>
+        <h2 class="title2">Head päeva!</h2>
+        <h2 class="title2">❤️</h2>
+        <div class="Nupud">
 
-  
+    </div>
+    </div>
+
+</div>
+</template>
+
 <style scoped>
-  h2 {
+h2 {
     margin: 0;
-    margin-bottom: 0;
 }
 .Nupud {
   flex-flow: row-reverse;

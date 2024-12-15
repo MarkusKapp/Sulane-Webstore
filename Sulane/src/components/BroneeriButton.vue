@@ -1,9 +1,10 @@
-
 <script setup>
 import { getAuth, onAuthStateChanged } from "firebase/auth";
 import { ref } from 'vue';
 import { useRouter } from 'vue-router'; // Import router for navigation
 import { getFirestore, doc, setDoc } from 'firebase/firestore'; // Import Firestore methods
+import { useCart } from '@/components/useCart';
+const { cart } = useCart(); // Access the cart from your composable
 
 // Initialize router and Firestore
 const router = useRouter();
@@ -36,7 +37,6 @@ const sendEmailAndSaveAddress = async () => {
   }
 
   // You might want to get the currently logged-in user
-  const auth = getAuth();
   const user = auth.currentUser;
 
   if (!user) {
@@ -48,22 +48,30 @@ const sendEmailAndSaveAddress = async () => {
     // Step 1: Save address to Firestore
     await saveAddressToFirestore(user.uid);
 
+    // Prepare request payload
+    const payload = {
+      address: address.value,   // Address data
+      cart,                    // Include cart data here
+    };
+
     // Step 2: Send email
     const response = await fetch('http://localhost:5000/send-email', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${await user.getIdToken()}`
+        'Authorization': `Bearer ${await user.getIdToken()}`,
       },
-
+      body: JSON.stringify({
+        address: address.value, // Include address in the request body
+      }),
     });
 
     if (response.ok) {
       const data = await response.json();
       alert('Email sent successfully!');
       console.log('Response:', data);
-      closePopup(); 
-      
+      closePopup();
+
       // Navigate to confirmation page
       router.push({ name: 'BronKinnitus' });
     } else {
@@ -75,6 +83,7 @@ const sendEmailAndSaveAddress = async () => {
     alert('An error occurred while processing your booking.');
   }
 };
+
 
 // Method to save address to Firestore
 const saveAddressToFirestore = async (userId) => {
@@ -157,11 +166,7 @@ const closePopup = () => {
 
       <div class="popup-actions">
         <button @click="closePopup" class="close-btn">Sulge</button>
-        <button 
-          @click="sendEmailAndSaveAddress" 
-          id="sendEmailButton"
-          class="Broneeri"
-        >
+        <button @click="sendEmailAndSaveAddress" id="sendEmailButton" class="Broneeri">
           Broneeri
         </button>
       </div>
