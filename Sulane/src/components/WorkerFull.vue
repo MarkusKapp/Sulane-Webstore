@@ -64,6 +64,12 @@ export default {
             required: true,
         },
     },
+    methods: {
+    handleSelection(payload) {
+        console.log("Received data:", payload);
+        // Handle the selected object and date here
+    }
+},
 };
 </script>
 <template>

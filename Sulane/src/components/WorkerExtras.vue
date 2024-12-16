@@ -3,9 +3,13 @@ import Modal from './Modal.vue';
 import stars from './stars.vue';
 import dropdown from './dropdown.vue';
 import GreenButton from './GreenButton.vue';
+import VueCtkDateTimePicker from 'vue-ctk-date-time-picker';
+import 'vue-ctk-date-time-picker/dist/vue-ctk-date-time-picker.css';
+import { useCart } from '@/components/useCart';
 export default {
     name: "WorkerExtras",
     components: {
+        VueCtkDateTimePicker,
         stars,
         Modal,
         dropdown,
@@ -65,15 +69,49 @@ export default {
             object: {
                 name: 'Vali teenus',
             },
+            yourValue: null
         }
     },
     methods: {
+        addToCart(product) {
+            const currentCart = JSON.parse(sessionStorage.getItem('cart') || '[]');
+            currentCart.push(product);
+            sessionStorage.setItem('cart', JSON.stringify(currentCart));
+            window.dispatchEvent(new Event('cart-updated'));
+            this.showPopup = true;
+
+            // Hide the popup after a short delay
+            setTimeout(() => {
+                this.showPopup = false;
+            }, 1000);
+          },
         methodToRunOnSelect(product) {
             this.object = product;
         },
         handleOptionUpdate(product) {
             this.selectedObject = product;
         },
+        sendtocart(product) {
+            const selectedProduct = this.object;
+    const selectedDate = this.yourValue;
+
+    if (selectedProduct.id && selectedProduct.name && selectedProduct.price && selectedProduct.title && selectedProduct.rating && selectedDate) {
+        // Create a new object containing both the product details and the selected date/time
+        const productWithDate = {
+            ...selectedProduct, // Spread the product object
+            selectedDate, // Add the selected date/time
+        };
+
+        // Send the combined object to the cart
+        this.addToCart(productWithDate);
+    } else {
+        alert('Please select a valid service and a date.');
+    }
+        },
+        methodToHandleUpdateOption(selectedProduct) {
+    // Handle the selected product
+    console.log('Selected Product:', selectedProduct);
+  },
         showModal() {
             console.log("Button clicked, showModal called")
             this.isModalVisible = true;
@@ -81,8 +119,22 @@ export default {
         closeModal() {
             console.log("Button clicked, closeModal called")
             this.isModalVisible = false;
+        },
+        submitSelection() {
+        if (!this.object || !this.yourValue) {
+            alert('Please select a service and a date.');
+            return;
         }
+        console.log("Selected Object:", this.object);
+        console.log("Selected Date:", this.yourValue);
+        this.$emit('submitSelection', { selectedObject: this.object, selectedDate: this.yourValue });
+        this.closeModal();
     }
+},
+setup() {
+    const { cart, removeFromCart, getTotal } = useCart();
+    return { cart, removeFromCart, getTotal };
+  },
 };
 </script>
 <template>
@@ -95,7 +147,6 @@ export default {
             Broneeri
         </button>
 
-
         <Modal v-show="isModalVisible" @close="closeModal">
             <template #header>
                 <h2 class="title2">Broneeri</h2>
@@ -104,15 +155,17 @@ export default {
             <template #body>
                 <div class="valikud">
                     <h2 class="title2">Vali teenus:</h2>
-                    <dropdown :options="products" :selected="object">
+                    <dropdown :options="products" :selected="object" :closeOnOutsideClick="true" @updateOption="methodToRunOnSelect">
                     </dropdown>
                     <div>
-                        <h2 v-show="showPopup" v-on:updateOption="methodToRunOnSelect"> asdadasdasdasda</h2>
+                        <h2 v-show="showPopup" v-on:updateOption="methodToRunOnSelect">Lisatud ostukorvi!</h2>
                     </div>
                 </div>
 
                 <div class="calendar">
-                    <h2 class="title2">Siia tuleb ilus kalender! W.I.P</h2>
+                    <h2 class="title2">Vali kuupäev ja kellaaeg.</h2>
+                    <VueCtkDateTimePicker v-model="yourValue" format="DD.MM.YYYY hh:mm a" label="Vali kuupäev ja kellaaeg" minute-interval="15" color="#1C5E3B"
+                    button-color="#62D095" no-header="False" no-button-now="True" noClearButton="True" dark="True" first-day-of-week="1"/>
                 </div>
 
                 <div class="reviews">
@@ -145,7 +198,7 @@ export default {
                             </div>
                         </div>
                     </div>
-                    <GreenButton label="Broneeri" to="/ostukorv" />
+                    <button class="btn" :selected="object" @click="sendtocart">Broneeri</button>
                 </div>
             </template>
 
@@ -154,8 +207,8 @@ export default {
             </template>
         </Modal>
     </div>
-
 </template>
+
 <style scoped>
 .parent {
     display: flex;
@@ -210,6 +263,13 @@ p {
     padding-right: 1rem;
     position: relative;
     min-height: 20rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.calendar p {
+    color: black;
 }
 
 .calendar::after,
@@ -241,6 +301,12 @@ p {
     .calendar {
         border-bottom: 4px solid #62D095;
         border-top: 4px solid #62D095;
+        max-height: 15rem;
+        min-height: 10rem;
+    }
+
+    .reviews {
+        min-height: 20rem;
     }
 }
 
@@ -298,5 +364,4 @@ p {
 .info p {
     max-width: 15rem;
 }
-
 </style>
