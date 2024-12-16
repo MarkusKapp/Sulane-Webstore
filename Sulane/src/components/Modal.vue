@@ -1,5 +1,11 @@
 <script>
+import GreenButton from './GreenButton.vue';
+import BlueButton from './BlueButton.vue';
   export default {
+    components: {
+      GreenButton,
+      BlueButton,
+    },
     name: 'Modal',
     methods: {
       close() {
@@ -40,19 +46,13 @@
           <slot name="footer">
             This is the default footer!
           </slot>
-          <button
-            type="button"
-            class="btn-green"
-            @click="close"
-          >
-            Sulge
-          </button>
+          <BlueButton label="Ostukorvi" to="/ostukorv" />
         </footer>
       </div>
     </div>
   </template>
   
-  <style>
+  <style scoped>
   .modal-backdrop {
     position: fixed;
     top: 0;
@@ -79,6 +79,7 @@
   .modal-footer {
     padding: 15px;
     display: flex;
+    flex-direction: column;
   }
 
   .modal-header {
@@ -91,8 +92,16 @@
 
   .modal-footer {
     border-top: 1px solid #0b334d;
-    flex-direction: column;
-    justify-content: flex-end;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+  }
+
+  .button-container {
+    display: flex;
+    gap: 10px;
+    width: 100%;
   }
 
   .modal-body {
@@ -112,7 +121,7 @@
     top: 0;
     right: 0;
     border: none;
-    font-size: 20px;
+    font-size: 30px;
     padding: 10px;
     cursor: pointer;
     font-weight: bold;
@@ -121,7 +130,8 @@
   }
 
   .btn-green {
-    background-color: #1C5E3B;
+    min-width: 15rem;
+    background-color: rgb(121, 20, 18);
     color: white;
     border: none;
     padding: 15px 25px;
@@ -131,10 +141,17 @@
     text-decoration: none;
     font-family: "Maven Pro" sans-serif;
     box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+    flex-grow: 1;
   }
 
-  .btn-green:hover {
-    background-color: #218838;
-    transition: 0.4s;
+  .blue-button {
+    width: 100% !important;
+    display: flex !important;
+  }
+
+  .blue-button button {
+    width: 100% !important;
+    flex-grow: 1 !important;
+    background-color: #095E86;
   }
 </style>

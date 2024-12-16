@@ -1,5 +1,5 @@
 <template>
-    <dropdown class="my-dropdown-toggle" :options="products" :selected="object" v-on:updateOption="methodToRunOnSelect"
+    <dropdown class="my-dropdown-toggle" :options="products" :selected="object" @updateOption="methodToRunOnSelect"
        :closeOnOutsideClick="true">
     </dropdown>
 </template>
@@ -39,10 +39,12 @@ export default {
             }, 1000);
           },
           methodToRunOnSelect(product) {
-            this.object = product;
-            this.addToCart(product);
+            const { id, name, price } = product;
+            this.object = { id, name, price };
+            this.$emit('updateOption', product);
           },
           handleOptionUpdate(product) {
+            const { id, name, price } = product;
             this.selectedObject = product;
           },
   },

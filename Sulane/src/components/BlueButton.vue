@@ -23,6 +23,7 @@
   
 <style scoped>
   .blue-button button {
+    width: 100%;
     background-color: #095E86;
     color: white;
     border: none;

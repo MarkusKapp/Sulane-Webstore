@@ -38,7 +38,7 @@ export default {
         </div>
       
     
-    <h2 class="Aeg">24. Detsember 12.00</h2>
+    <h2 class="Aeg">{{item.selectedDate}}</h2>
   </div>
     </div>
     <!-- Button to remove item from cart -->
