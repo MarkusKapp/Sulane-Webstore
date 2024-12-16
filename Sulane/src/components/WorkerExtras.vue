@@ -139,10 +139,38 @@ setup() {
 </script>
 <template>
     <div class="parent">
-        <div class="star">
-            <stars :rating="rating" />
-        </div>
-        <p class="tags">{{ tags }}</p>
+        <div class="reviews">
+                    <div class="actual-reviews">
+                        <div class="gentleman1">
+                            <img src="../assets/stellongero.jpeg" alt="Semu">
+                            <div class="info">
+                                <p>{{ reviewA[0] }}</p>
+                                <stars :rating="reviewA[1]" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="actual-reviews">
+                        <div class="gentleman1">
+                            <img src="../assets/MARKUS.jpg" alt="Semu">
+                            <div class="info">
+                                <p>{{reviewB[0]}}</p>
+                                <stars :rating="reviewB[1]" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="actual-reviews">
+                        <div class="gentleman1">
+                            <img src="../assets/KERT.jpg" alt="Semu">
+                            <div class="info">
+                                <p>{{ reviewC[0] }}</p>
+                                <stars :rating="reviewC[1]" />
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
         <button type="button" class="btn" @click="showModal">
             Broneeri
         </button>
@@ -320,6 +348,7 @@ p {
 }
 
 .reviews {
+    gap: 15px;
     padding: 1rem;
     display: flex;
     flex-direction: column;
@@ -342,6 +371,7 @@ p {
 }
 
 .gentleman1 {
+    caret-color: transparent;
     object-fit: cover;
     border-radius: 7px;
     display: flex;

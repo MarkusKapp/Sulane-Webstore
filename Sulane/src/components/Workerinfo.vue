@@ -36,6 +36,7 @@
     min-width: 15rem;
 }
 .kena_pilt img {
+    caret-color: transparent;
     width: 12rem;
     height: 16rem;
     object-fit: cover;
