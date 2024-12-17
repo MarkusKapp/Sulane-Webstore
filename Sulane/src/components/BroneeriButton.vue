@@ -68,7 +68,7 @@ const sendEmailAndSaveAddress = async () => {
 
     if (response.ok) {
       const data = await response.json();
-      alert('Email sent successfully!');
+      alert('Email edukalt saadetud!');
       console.log('Response:', data);
       closePopup();
 
@@ -76,11 +76,11 @@ const sendEmailAndSaveAddress = async () => {
       router.push({ name: 'BronKinnitus' });
     } else {
       const errorData = await response.json();
-      alert(`Failed to send email: ${errorData.message}`);
+      alert(`Emaili saatmine katkestus: ${errorData.message}`);
     }
   } catch (error) {
     console.error('Error processing booking:', error);
-    alert('An error occurred while processing your booking.');
+    alert('Tekkis error teie broneeringut kinnitades.');
   }
 };
 

@@ -98,7 +98,7 @@ onUnmounted(() => {
         <img class="pulk" src="../assets/Navbar pulk.svg" />
         <router-link :to="{ name: 'login' }"><img class="user" src="../assets/user 1.svg" /> </router-link>
         <img class="pulk" src="../assets/Navbar pulk.svg" />
-        <router-link :to="{ name: 'abi' }"><img class="help" src="../assets/help circle.svg" /> </router-link>
+        <router-link :to="{ name: 'abi' }"><img class="help" src="../assets/Help circle.svg" /> </router-link>
 
       </div>
       <nav v-show="mobile" class="mobile-nav" role="navigation">

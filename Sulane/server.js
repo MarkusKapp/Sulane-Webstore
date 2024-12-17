@@ -47,7 +47,7 @@ const PORT = process.env.PORT || 5000;
 
 // Middleware
 app.use(cors({
-  origin: ['http://localhost:5174', 'http://localhost:5173', 'http://127.0.0.1:5174'],
+  origin: ['http://localhost:5174', 'http://localhost:5173', 'http://127.0.0.1:5174', 'http://172.21.13.250:8080'],
   methods: ['POST', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
 }));
@@ -117,9 +117,10 @@ async function startServer() {
                 <li>Tänav: ${address.street}</li>
                 <li>Maja number: ${address.buildingNumber}</li>
                 <li>Telefon: ${address.phoneNumber}</li>
-                ${address.additionalInfo ? `<li>Lisa informatsioon: ${address.additionalInfo}</li>` : ''}
+                ${address.additionalInfo ? `
+                  <li>Lisa informatsioon: ${address.additionalInfo}</li>` : ''}
               </ul>
-              <a href="http://localhost:5173/maksekinnitus" 
+              <a href="http://172.21.13.250:8080/maksekinnitus" 
                  style="display: inline-block; 
                         background-color: #1C5E3B; 
                         color: white; 
